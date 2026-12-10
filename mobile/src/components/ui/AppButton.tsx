@@ -1,13 +1,14 @@
 import type { PropsWithChildren } from "react";
-import { Pressable, StyleSheet, Text } from "react-native";
-import { useTheme } from "../../theme/useTheme";
+import type { StyleProp, TextStyle, ViewStyle } from "react-native";
+import Button from "./Button";
 
 type AppButtonProps = PropsWithChildren<{
   onPress: () => void;
   variant?: "primary" | "secondary";
-  style?: any;
-  textStyle?: any;
+  style?: StyleProp<ViewStyle>;
+  textStyle?: StyleProp<TextStyle>;
   disabled?: boolean;
+  loading?: boolean;
 }>;
 
 export default function AppButton({
@@ -17,49 +18,18 @@ export default function AppButton({
   style,
   textStyle,
   disabled,
+  loading,
 }: AppButtonProps) {
-  const { colors, isDark } = useTheme();
-
   return (
-    <Pressable
-      accessibilityRole="button"
+    <Button
       onPress={onPress}
+      variant={variant}
       disabled={disabled}
-      style={({ pressed }) => [
-        styles.base,
-        variant === "secondary" 
-          ? { backgroundColor: colors.surface, borderColor: colors.border } 
-          : { backgroundColor: colors.primary, borderColor: colors.primary },
-        pressed && (variant === "secondary" 
-          ? { backgroundColor: isDark ? colors.background : "#f2f4f7" } 
-          : { backgroundColor: colors.primaryPressed }),
-        disabled && { opacity: 0.5 },
-        style
-      ]}
+      loading={loading}
+      style={style}
+      textStyle={textStyle}
     >
-      <Text style={[
-        variant === "secondary" 
-          ? { color: colors.textPrimary, fontWeight: "600" } 
-          : { color: "#ffffff", fontWeight: "700" },
-        styles.textBase,
-        textStyle
-      ]}>
-        {children}
-      </Text>
-    </Pressable>
+      {children}
+    </Button>
   );
 }
-
-const styles = StyleSheet.create({
-  base: {
-    borderRadius: 12,
-    borderWidth: 1,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  textBase: {
-    fontSize: 16,
-  }
-});

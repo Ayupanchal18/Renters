@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronRight, ChevronLeft, Check, MapPin, Home, Building2, DollarSign, Camera, AlertCircle, ClipboardCheck, Globe } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Check, MapPin, Home, SlidersHorizontal, IndianRupee, Camera, AlertCircle, ClipboardCheck, Globe } from 'lucide-react';
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 
@@ -22,10 +22,10 @@ import { useDraftSave, loadDraft, clearDraft } from "../../hooks/useDraftSave";
 const STEPS = [
     { id: 1, name: "Basic Info", icon: Home },
     { id: 2, name: "Location", icon: MapPin },
-    { id: 3, name: "Details & Amenities", icon: Building2 },
+    { id: 3, name: "Details & Amenities", icon: SlidersHorizontal },
     { id: 4, name: "Photos", icon: Camera },
     { id: 5, name: "Virtual Tour", icon: Globe },
-    { id: 6, name: "Pricing", icon: DollarSign },
+    { id: 6, name: "Pricing", icon: IndianRupee },
     { id: 7, name: "Review", icon: ClipboardCheck },
 ];
 
@@ -156,20 +156,20 @@ export default function PropertyWizard() {
 
     const postPropertyreq = async () => {
         const fd = new FormData();
-        
+
         // Fields to exclude based on listing type
         const rentOnlyFields = ['monthlyRent', 'securityDeposit', 'maintenanceCharge', 'rentNegotiable', 'preferredTenants', 'leaseDuration', 'lockInPeriod', 'brokerage'];
         const buyOnlyFields = ['sellingPrice', 'pricePerSqft', 'possessionStatus', 'bookingAmount', 'loanAvailable', 'priceNegotiable', 'ownershipType', 'reraNumber'];
-        
+
         // For BUY properties, exclude RENT fields. For RENT properties, exclude BUY fields.
         const fieldsToExclude = formData.listingType === LISTING_TYPES.BUY ? rentOnlyFields : buyOnlyFields;
-        
+
         Object.keys(formData).forEach(key => {
             // Skip fields that don't belong to this listing type
             if (fieldsToExclude.includes(key)) {
                 return;
             }
-            
+
             if (key === "photos") {
                 formData.photos.forEach(p => fd.append("photos", p.file));
             } else if (key === "virtualTour") {
@@ -245,18 +245,18 @@ export default function PropertyWizard() {
 
     const handleSubmit = async () => {
         setIsSubmitting(true);
-        
+
         try {
             const response = await postPropertyreq();
             console.log("Form submitted:", formData);
-            
+
             // Extract property ID from various possible response formats
             let newPropertyId = null;
             if (response) {
                 newPropertyId = response.data?._id || response.property?._id || response._id || response.data?.property?._id;
             }
             if (newPropertyId) setPropertyId(newPropertyId);
-            
+
             // Clear draft on successful submission
             clearDraft();
             setSubmitted(true);

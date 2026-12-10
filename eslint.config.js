@@ -5,14 +5,27 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default [
-    { ignores: ['dist', 'node_modules', '**/*.test.js', '**/*.test.jsx', '**/*.spec.js'] },
     {
-        files: ['client/**/*.{js,jsx}', 'server/**/*.js', 'shared/**/*.js'],
+        ignores: [
+            'dist/**',
+            'client/dist/**',
+            'coverage/**',
+            'mobile/**',
+            'client/public/**',
+            'node_modules/**',
+            'client/node_modules/**',
+            'mobile/node_modules/**',
+            '**/*.test.js',
+            '**/*.test.jsx',
+            '**/*.spec.js',
+        ],
+    },
+    {
+        files: ['client/**/*.{js,jsx}'],
         languageOptions: {
-            ecmaVersion: 2020,
+            ecmaVersion: 'latest',
             globals: globals.browser,
             parserOptions: {
-                ecmaVersion: 'latest',
                 ecmaFeatures: { jsx: true },
                 sourceType: 'module',
             },
@@ -34,6 +47,17 @@ export default [
                 'warn',
                 { allowConstantExport: true },
             ],
+        },
+    },
+    {
+        files: ['server/**/*.js', 'shared/**/*.js', 'scripts/**/*.js'],
+        languageOptions: {
+            ecmaVersion: 'latest',
+            globals: globals.node,
+            sourceType: 'module',
+        },
+        rules: {
+            ...js.configs.recommended.rules,
         },
     },
 ];

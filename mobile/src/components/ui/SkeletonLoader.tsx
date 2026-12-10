@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, AccessibilityInfo, ViewStyle, StyleProp } from 'react-native';
+import { useTheme } from '../../theme/useTheme';
 
 export interface SkeletonLoaderProps {
   width?: number | string;
@@ -14,6 +15,7 @@ export default function SkeletonLoader({
   borderRadius = 4,
   style,
 }: SkeletonLoaderProps) {
+  const { colors } = useTheme();
   const opacity = useRef(new Animated.Value(0.3)).current;
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -51,7 +53,7 @@ export default function SkeletonLoader({
           width: width as any,
           height: height as any,
           borderRadius,
-          backgroundColor: '#e2e8f0', // slate-200
+          backgroundColor: colors.border,
           opacity: reduceMotion ? 0.5 : opacity,
         },
         style,

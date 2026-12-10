@@ -78,3 +78,6 @@ renters-dae24-firebase-adminsdk-fbsvc-d00c5f9a2c.json
 # Audit and report exports
 report/
 reports/
+coverage/
+server_output*.txt
+scratch/

@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View, Image, Pressable, Dimensions, Share, Animated, AccessibilityInfo } from "react-native";
-import { Heart, Share2, Bed, Bath, Home, Sofa } from "lucide-react-native";
+import { Heart, Share2, BedDouble, Bath, Ruler, Sofa } from "lucide-react-native";
 import { useTheme } from "../../theme/useTheme";
 import type { Property } from "../../types/types";
 import Badge from "./Badge";
@@ -169,7 +169,7 @@ export default function PropertyCard({ property, onPress, isWishlisted, onWishli
             
             specItems.push(
               <View key="beds" style={styles.specItemContainer}>
-                <Bed size={14} color={colors.textSecondary} style={styles.specIcon} />
+                <BedDouble size={14} color={colors.textSecondary} style={styles.specIcon} />
                 <Text style={[styles.specItem, { color: colors.textPrimary }]} numberOfLines={1}>
                   {bedText}
                 </Text>
@@ -194,7 +194,7 @@ export default function PropertyCard({ property, onPress, isWishlisted, onWishli
             const areaText = property.builtUpArea != null
               ? `${property.builtUpArea} sqft`
               : (property.furnishing ? capitalizeFirst(property.furnishing) : 'Furnished');
-            const AreaIcon = property.builtUpArea != null ? Home : Sofa;
+            const AreaIcon = property.builtUpArea != null ? Ruler : Sofa;
             
             specItems.push(
               <View key="area" style={styles.specItemContainer}>

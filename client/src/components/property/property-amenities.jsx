@@ -1,53 +1,53 @@
 import React, { useState } from 'react';
-import { ChevronDown, Wifi, Car, Dumbbell, Shield, Droplets, Zap, Wind, Tv, Refrigerator, WashingMachine, Sofa, UtensilsCrossed, Trees, Building, Users, Clock, Sparkles } from 'lucide-react';
+import { ChevronDown, Wifi, Car, Dumbbell, ShieldCheck, Cctv, Droplets, Zap, Wind, Tv, Refrigerator, WashingMachine, Sofa, UtensilsCrossed, Trees, Building, Users, Clock, CheckCircle2 } from 'lucide-react';
 
 const AMENITY_CONFIG = {
     // Connectivity
     wifi: { icon: Wifi, label: 'WiFi', category: 'connectivity' },
     internet: { icon: Wifi, label: 'Internet', category: 'connectivity' },
-    
+
     // Parking & Security
     parking: { icon: Car, label: 'Parking', category: 'facilities' },
-    security: { icon: Shield, label: '24/7 Security', category: 'facilities' },
-    cctv: { icon: Shield, label: 'CCTV', category: 'facilities' },
-    
+    security: { icon: ShieldCheck, label: '24/7 Security', category: 'facilities' },
+    cctv: { icon: Cctv, label: 'CCTV', category: 'facilities' },
+
     // Fitness & Recreation
     gym: { icon: Dumbbell, label: 'Gym', category: 'recreation' },
     swimming: { icon: Droplets, label: 'Swimming Pool', category: 'recreation' },
     pool: { icon: Droplets, label: 'Swimming Pool', category: 'recreation' },
     garden: { icon: Trees, label: 'Garden', category: 'recreation' },
-    
+
     // Utilities
     powerBackup: { icon: Zap, label: 'Power Backup', category: 'utilities' },
     power: { icon: Zap, label: 'Power Backup', category: 'utilities' },
     water: { icon: Droplets, label: 'Water Supply', category: 'utilities' },
     ac: { icon: Wind, label: 'Air Conditioning', category: 'utilities' },
     geyser: { icon: Droplets, label: 'Geyser', category: 'utilities' },
-    
+
     // Appliances
     tv: { icon: Tv, label: 'TV', category: 'appliances' },
     fridge: { icon: Refrigerator, label: 'Refrigerator', category: 'appliances' },
     refrigerator: { icon: Refrigerator, label: 'Refrigerator', category: 'appliances' },
     washingMachine: { icon: WashingMachine, label: 'Washing Machine', category: 'appliances' },
     washing: { icon: WashingMachine, label: 'Washing Machine', category: 'appliances' },
-    
+
     // Furniture
     sofa: { icon: Sofa, label: 'Sofa', category: 'furniture' },
     bed: { icon: Sofa, label: 'Bed', category: 'furniture' },
     wardrobe: { icon: Sofa, label: 'Wardrobe', category: 'furniture' },
-    
+
     // Services
-    housekeeping: { icon: Sparkles, label: 'Housekeeping', category: 'services' },
+    housekeeping: { icon: CheckCircle2, label: 'Housekeeping', category: 'services' },
     laundry: { icon: WashingMachine, label: 'Laundry', category: 'services' },
     meals: { icon: UtensilsCrossed, label: 'Meals', category: 'services' },
-    
+
     // Building
     lift: { icon: Building, label: 'Lift', category: 'building' },
     elevator: { icon: Building, label: 'Elevator', category: 'building' },
     clubhouse: { icon: Users, label: 'Clubhouse', category: 'building' },
-    
+
     // Default
-    default: { icon: Sparkles, label: 'Amenity', category: 'other' }
+    default: { icon: CheckCircle2, label: 'Amenity', category: 'other' }
 };
 
 export default function PropertyAmenities({ property }) {
@@ -56,7 +56,7 @@ export default function PropertyAmenities({ property }) {
     // Extract amenities from property
     const getAmenities = () => {
         const amenities = [];
-        
+
         // Check amenities array
         if (Array.isArray(property.amenities)) {
             property.amenities.forEach(amenity => {
@@ -65,7 +65,7 @@ export default function PropertyAmenities({ property }) {
                 amenities.push({ ...config, key });
             });
         }
-        
+
         // Check individual amenity fields
         const amenityFields = [
             { field: 'hasWifi', key: 'wifi' },

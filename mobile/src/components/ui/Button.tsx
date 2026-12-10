@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, StyleSheet, ViewStyle, TextStyle, StyleProp, ActivityIndicator } from 'react-native';
 import { useTheme } from '../../theme/useTheme';
-import { radius as tokenRadius, spacing } from '@shared/theme/tokens';
+import { radius as tokenRadius, spacing, typography } from '@shared/theme/tokens';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -81,19 +81,19 @@ export default function Button({
     switch (size) {
       case 'sm':
         return {
-          button: { paddingVertical: spacing.xs * 1.5, paddingHorizontal: spacing.sm * 1.5 },
-          text: { fontSize: 13, fontWeight: '600' },
+          button: { paddingVertical: spacing.xs, paddingHorizontal: spacing.sm },
+          text: { fontSize: typography.sizes.sm, fontWeight: typography.weights.semibold },
         };
       case 'lg':
         return {
           button: { paddingVertical: spacing.md, paddingHorizontal: spacing.lg },
-          text: { fontSize: 17, fontWeight: '700' },
+          text: { fontSize: typography.sizes.lg, fontWeight: typography.weights.bold },
         };
       case 'md':
       default:
         return {
-          button: { paddingVertical: spacing.sm * 1.5, paddingHorizontal: spacing.md },
-          text: { fontSize: 15, fontWeight: '600' },
+          button: { paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
+          text: { fontSize: typography.sizes.base, fontWeight: typography.weights.semibold },
         };
     }
   };
@@ -129,7 +129,7 @@ export default function Button({
 
 const styles = StyleSheet.create({
   button: {
-    borderRadius: tokenRadius.md + 4, // 12px
+    borderRadius: tokenRadius.lg,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

@@ -17,9 +17,9 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import {
-  ArrowLeft, ArrowRight, Check, ShoppingBag, Home, Building2, MapPin,
-  DollarSign, Camera, User, AlertCircle, CheckCircle, Key, Trash2, ChevronLeft, ChevronRight, Star,
-  DoorOpen, Bed, Hotel, Store, Layers, Copy, Crown, Square, Sofa,
+  ArrowLeft, ArrowRight, Check, ShoppingBag, Home, Building2, MapPin, LayoutGrid, FileText, SlidersHorizontal,
+  IndianRupee, Camera, User, AlertCircle, CheckCircle, KeyRound, Trash2, ChevronLeft, ChevronRight, Star,
+  DoorOpen, BedDouble, Hotel, Store, Layers, Copy, Crown, Square, Sofa,
   Users, Heart, Hammer, RefreshCw, Wifi, Wind, Car, Dumbbell, Waves, Shield, Zap, ArrowUpDown, Leaf, Phone, Video, Flame, CloudRain,
   ClipboardCheck
 } from "lucide-react-native";
@@ -74,11 +74,11 @@ type FormData = {
 // ─── Constants ─────────────────────────────────────────────────
 const STEPS = [
   { id: 1, name: "Listing Type", icon: ShoppingBag },
-  { id: 2, name: "Category", icon: Home },
-  { id: 3, name: "Details", icon: Building2 },
+  { id: 2, name: "Category", icon: LayoutGrid },
+  { id: 3, name: "Details", icon: FileText },
   { id: 4, name: "Location", icon: MapPin },
-  { id: 5, name: "Pricing", icon: DollarSign },
-  { id: 6, name: "Specs", icon: Building2 },
+  { id: 5, name: "Pricing", icon: IndianRupee },
+  { id: 6, name: "Specs", icon: SlidersHorizontal },
   { id: 7, name: "Amenities", icon: Check },
   { id: 8, name: "Photos", icon: Camera },
   { id: 9, name: "Owner", icon: User },
@@ -86,7 +86,7 @@ const STEPS = [
 ];
 
 const LISTING_TYPES = [
-  { key: "rent", label: "For Rent", icon: Key, desc: "List a property for rental" },
+  { key: "rent", label: "For Rent", icon: KeyRound, desc: "List a property for rental" },
   { key: "buy", label: "For Sale", icon: Home, desc: "List a property for sale" },
 ];
 
@@ -96,7 +96,7 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<any>> = {
   flat: Building2,
   house: Home,
   room: DoorOpen,
-  pg: Bed,
+  pg: BedDouble,
   hostel: Hotel,
   commercial: Store,
 };
@@ -112,7 +112,7 @@ const PROPERTY_TYPE_ICONS: Record<string, React.ComponentType<any>> = {
 
 const FURNISHING_ICONS: Record<string, React.ComponentType<any>> = {
   unfurnished: Square,
-  semi: Bed,
+  semi: BedDouble,
   fully: Sofa,
 };
 
@@ -539,18 +539,18 @@ export default function PostPropertyScreen() {
     checkDraft();
   }, [user, draftLoaded]);
 
-  // Auto-save draft whenever form changes
+  // Debounced draft persistence when form changes
   useEffect(() => {
     if (submitted || !user || !draftLoaded) return;
-    const saveDraft = async () => {
+    const timer = setTimeout(async () => {
       try {
         const key = `draft_property_wizard:${(user as any).email || 'guest'}`;
         await AsyncStorage.setItem(key, JSON.stringify(form));
       } catch (err) {
         console.error("Failed to save draft:", err);
       }
-    };
-    saveDraft();
+    }, 400);
+    return () => clearTimeout(timer);
   }, [form, user, submitted, draftLoaded]);
 
   const validate = (s: number) => {

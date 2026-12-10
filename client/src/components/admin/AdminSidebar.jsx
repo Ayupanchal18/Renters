@@ -11,7 +11,7 @@ import {
   FolderTree,
   FileText,
   Bell,
-  Star,
+  MessageSquareQuote,
   Settings,
   FileBarChart,
   ClipboardList,
@@ -19,9 +19,9 @@ import {
   Home,
   Quote,
   Megaphone,
-  Activity,
-  MessageSquare,
-  Shield,
+  Radio,
+  MessageSquareText,
+  ShieldCheck,
   Images,
   TrendingUp,
   ShieldAlert,
@@ -56,7 +56,7 @@ const navigationItems = [
       { name: 'Newsletter Leads', href: '/admin/subscribers', icon: Mail },
       { name: 'Reports', href: '/admin/reports', icon: FileBarChart },
       { name: 'Audit Logs', href: '/admin/audit-logs', icon: ClipboardList },
-      { name: 'Roles & Permissions', href: '/admin/roles', icon: Shield },
+      { name: 'Roles & Permissions', href: '/admin/roles', icon: ShieldCheck },
     ]
   },
   {
@@ -74,9 +74,9 @@ const navigationItems = [
     items: [
       { name: 'CMS', href: '/admin/content', icon: FileText },
       { name: 'Media Library', href: '/admin/media', icon: Images },
-      { name: 'Reviews', href: '/admin/reviews', icon: Star },
+      { name: 'Reviews', href: '/admin/reviews', icon: MessageSquareQuote },
       { name: 'Testimonials', href: '/admin/testimonials', icon: Quote },
-      { name: 'Conversations', href: '/admin/conversations', icon: MessageSquare },
+      { name: 'Conversations', href: '/admin/conversations', icon: MessageSquareText },
     ]
   },
   {
@@ -92,7 +92,7 @@ const navigationItems = [
     title: 'System Settings',
     items: [
       { name: 'Settings', href: '/admin/settings', icon: Settings },
-      { name: 'OTP Monitoring', href: '/admin/monitoring', icon: Activity },
+      { name: 'OTP Monitoring', href: '/admin/monitoring', icon: Radio },
     ]
   }
 ];

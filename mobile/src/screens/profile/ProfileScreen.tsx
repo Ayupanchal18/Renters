@@ -5,7 +5,7 @@ import AppScreen from "../../components/layout/AppScreen";
 import AppButton from "../../components/ui/AppButton";
 import { useAuth } from "../../features/auth/AuthContext";
 import { useTheme } from "../../theme/useTheme";
-import { MapPin, Heart, MessageSquare, ShieldCheck, Mail, Phone, Settings, ChevronRight, Activity, AlertCircle, CheckCircle, Moon, Sun, PlusCircle, Building2, Camera, Calendar } from "lucide-react-native";
+import { MapPin, Heart, MessageSquare, ShieldCheck, Mail, Phone, Settings, ChevronRight, Activity, Bell, AlertCircle, CheckCircle, Moon, Sun, PlusCircle, Building2, Camera, CalendarCheck, CalendarClock } from "lucide-react-native";
 import { getAccessToken } from "../../features/auth/services/tokenStorage";
 import { env } from "../../config/env";
 import { hslToHex, getOpacityColor } from "../../utils/colors";
@@ -395,7 +395,7 @@ export default function ProfileScreen() {
           <View style={[styles.divider]} />
           <Pressable style={styles.quickAction} onPress={() => navigation.navigate("Notifications" as any)}>
             <View style={[styles.quickActionIcon, { backgroundColor: hslToHex(getOpacityColor(colors.primary, 0.15)) }]}>
-              <Activity size={20} color="#ffffff" />
+              <Bell size={20} color={hslToHex(colors.primary)} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.quickActionTitle}>Notifications</Text>
@@ -406,7 +406,7 @@ export default function ProfileScreen() {
           <View style={[styles.divider]} />
           <Pressable style={styles.quickAction} onPress={() => navigation.navigate("MyVisits" as any)}>
             <View style={[styles.quickActionIcon, { backgroundColor: hslToHex(getOpacityColor(colors.primary, 0.15)) }]}>
-              <Calendar size={20} color={hslToHex(colors.primary)} />
+              <CalendarCheck size={20} color={hslToHex(colors.primary)} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.quickActionTitle}>My Visits</Text>
@@ -417,7 +417,7 @@ export default function ProfileScreen() {
           <View style={[styles.divider]} />
           <Pressable style={styles.quickAction} onPress={() => navigation.navigate("IncomingVisits" as any)}>
             <View style={[styles.quickActionIcon, { backgroundColor: hslToHex(getOpacityColor(colors.primary, 0.15)) }]}>
-              <Calendar size={20} color={hslToHex(colors.primary)} />
+              <CalendarClock size={20} color={hslToHex(colors.primary)} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.quickActionTitle}>Incoming Visits</Text>

@@ -12,7 +12,7 @@ import {
   Pressable,
   Image,
 } from "react-native";
-import { Mail, Lock, ArrowRight, Shield, Sparkles, Eye, EyeOff } from "lucide-react-native";
+import { Mail, Lock, ArrowRight, ShieldCheck, AlertCircle, Users, Eye, EyeOff } from "lucide-react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AppButton from "../../components/ui/AppButton";
 import SocialLoginButtons from "../../components/auth/SocialLoginButtons";
@@ -84,7 +84,7 @@ export default function LoginScreen({ navigation }: Props) {
           <View style={styles.card}>
             {error ? (
               <View style={styles.errorContainer}>
-                <Shield size={16} color={colors.error} />
+                <AlertCircle size={16} color={colors.error} />
                 <Text style={styles.errorText}>{error}</Text>
               </View>
             ) : null}
@@ -192,12 +192,12 @@ export default function LoginScreen({ navigation }: Props) {
           {/* Trust Badges */}
           <View style={styles.trustBadges}>
             <View style={styles.badgeItem}>
-              <Shield size={16} color={colors.success} />
+              <ShieldCheck size={16} color={colors.success} />
               <Text style={styles.badgeText}>Secure Login</Text>
             </View>
             <View style={styles.badgeItem}>
-              <Sparkles size={16} color="#f59e0b" />
-              <Text style={styles.badgeText}>100K+ Users</Text>
+              <Users size={16} color="#f59e0b" />
+              <Text style={styles.badgeText}>Verified Accounts</Text>
             </View>
           </View>
         </ScrollView>

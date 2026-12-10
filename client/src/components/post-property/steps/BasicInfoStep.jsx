@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Home, ShoppingBag, Building2, Users, Hotel, ShoppingCart, Loader2, Lightbulb } from "lucide-react";
+import { Home, BedDouble, KeyRound, Tag, Building2, Users, Hotel, Store, Loader2, Lightbulb } from "lucide-react";
 import { LISTING_TYPES } from "@shared/propertyTypes";
 import { Label } from "../../ui/label";
 import { Input } from "../../ui/input";
@@ -9,16 +9,16 @@ const ICON_MAP = {
     Building2: Building2,
     Users: Users,
     Hotel: Hotel,
-    ShoppingCart: ShoppingCart
+    ShoppingCart: Store
 };
 
 const FALLBACK_CATEGORIES = [
-    { id: "room", label: "Room", description: "Single or shared rooms", icon: Home },
+    { id: "room", label: "Room", description: "Single or shared rooms", icon: BedDouble },
     { id: "flat", label: "Flat / Apartment", description: "1BHK, 2BHK, 3BHK flats", icon: Building2 },
     { id: "house", label: "House", description: "Independent house or villa", icon: Home },
     { id: "pg", label: "PG (Paying Guest)", description: "Paying guest accommodation", icon: Users },
     { id: "hostel", label: "Hostel", description: "Hostel rooms and beds", icon: Hotel },
-    { id: "commercial", label: "Commercial", description: "Shop, Office, Warehouse", icon: ShoppingCart },
+    { id: "commercial", label: "Commercial", description: "Shop, Office, Warehouse", icon: Store },
 ];
 
 const LISTING_OPTIONS = [
@@ -26,14 +26,14 @@ const LISTING_OPTIONS = [
         id: LISTING_TYPES.RENT,
         label: "Rent Property",
         description: "List your property for monthly rent",
-        icon: Home,
+        icon: KeyRound,
         features: ["Monthly rent pricing", "Security deposit", "Tenant preferences"]
     },
     {
         id: LISTING_TYPES.BUY,
         label: "Sell Property",
         description: "List your property for sale",
-        icon: ShoppingBag,
+        icon: Tag,
         features: ["Selling price", "Price per sqft", "Possession status"]
     }
 ];

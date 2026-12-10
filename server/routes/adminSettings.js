@@ -157,20 +157,27 @@ router.get("/", requirePermission('settings:read'), async (req, res) => {
             SystemSettings.countDocuments(query)
         ]);
 
-        // Mask sensitive values for display
-        const maskedSettings = settings.map(setting => {
+        const formatMaskedSetting = (setting, { forceMaskValue = false } = {}) => {
             let val = setting.value;
-            if (setting.category === 'api' && typeof val === 'string' && val.includes(':')) {
+            const shouldDecrypt = (forceMaskValue || setting.category === 'api') && typeof val === 'string' && val.includes(':');
+            if (shouldDecrypt) {
                 try {
                     val = decrypt(val);
-                } catch (e) { }
+                } catch (err) {
+                    console.warn(`Failed to decrypt setting ${setting.key}:`, err.message);
+                }
             }
+            const masked = maskSensitiveValue(setting.key, val);
             return {
                 ...setting,
-                value: setting.category === 'api' ? maskSensitiveValue(setting.key, val) : setting.value,
-                displayValue: maskSensitiveValue(setting.key, val)
+                value: (forceMaskValue || setting.category === 'api') ? masked : setting.value,
+                displayValue: masked,
+                ...(forceMaskValue ? { isMasked: true } : {})
             };
-        });
+        };
+
+        // Mask sensitive values for display
+        const maskedSettings = settings.map(setting => formatMaskedSetting(setting));
 
         res.json({
             success: true,
@@ -213,7 +220,9 @@ router.get("/:key", requirePermission('settings:read'), async (req, res) => {
         if (setting.category === 'api' && typeof val === 'string' && val.includes(':')) {
             try {
                 val = decrypt(val);
-            } catch (e) { }
+            } catch (err) {
+                console.warn(`Failed to decrypt setting ${setting.key}:`, err.message);
+            }
         }
 
         res.json({
@@ -781,7 +790,9 @@ router.get("/api-keys/list", requirePermission('settings:api-keys:read'), async 
             if (typeof val === 'string' && val.includes(':')) {
                 try {
                     val = decrypt(val);
-                } catch (e) { }
+                } catch (err) {
+                    console.warn(`Failed to decrypt API key ${key.key}:`, err.message);
+                }
             }
             return {
                 ...key,
@@ -1138,7 +1149,9 @@ router.get("/category/:category", requirePermission('settings:read'), async (req
             if (setting.category === 'api' && typeof val === 'string' && val.includes(':')) {
                 try {
                     val = decrypt(val);
-                } catch (e) { }
+                } catch (err) {
+                    console.warn(`Failed to decrypt setting ${setting.key}:`, err.message);
+                }
             }
             return {
                 ...setting,

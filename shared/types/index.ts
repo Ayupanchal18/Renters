@@ -41,6 +41,7 @@ export interface User {
   avatar?: string;
   emailVerified?: boolean;
   phoneVerified?: boolean;
+  verified?: boolean;
   emailVerifiedAt?: string;
   phoneVerifiedAt?: string;
   createdAt?: string;
@@ -48,6 +49,20 @@ export interface User {
   termsAcceptedAt?: string;
   bio?: string;
   authProvider?: string;
+  privacySettings?: {
+    showEmail?: boolean;
+    showPhone?: boolean;
+    showAddress?: boolean;
+    allowMessages?: boolean;
+    showOnlineStatus?: boolean;
+    communications?: {
+      pushNotifications?: boolean;
+      emailNotifications?: boolean;
+      smsNotifications?: boolean;
+      [key: string]: boolean | undefined;
+    };
+    [key: string]: unknown;
+  };
 }
 
 /* ─── Auth ────────────────────────────────────────────────── */

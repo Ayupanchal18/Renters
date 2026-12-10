@@ -4,6 +4,7 @@ import { DeliveryPreferences } from "../models/DeliveryPreferences.js";
 import { User } from "../models/User.js";
 import { connectDB } from "../src/config/db.js";
 import { logVerificationEvent } from "../src/utils/auditUtils.js";
+import { authenticateToken } from "../src/middleware/security.js";
 
 const router = Router();
 
@@ -47,18 +48,13 @@ const testDeliverySchema = z.object({
 });
 
 /* ---------------------- MIDDLEWARE ---------------------- */
-const requireAuth = (req, res, next) => {
-    const userId = req.headers["x-user-id"];
-    if (!userId) {
-        return res.status(401).json({
-            success: false,
-            error: "Unauthorized",
-            message: "Authentication required"
-        });
+const requireAuth = [
+    authenticateToken,
+    (req, res, next) => {
+        req.userId = req.user._id.toString();
+        next();
     }
-    req.userId = userId;
-    next();
-};
+];
 
 /* ---------------------- GET USER DELIVERY PREFERENCES ---------------------- */
 router.get("/", requireAuth, async (req, res) => {

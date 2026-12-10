@@ -8,71 +8,23 @@ import { Property } from "../models/Property.js";
 import { User } from "../models/User.js";
 import mongoose from "mongoose";
 import { validatePropertyByListingType } from "../src/middleware/propertyValidation.js";
+import { authenticateToken } from "../src/middleware/security.js";
 import { propertyUpload, uploadPropertyPhotos, uploadPanoramaImages } from "../src/middleware/cloudinaryUpload.js";
 import { LISTING_TYPES } from "../../shared/propertyTypes.js";
+import {
+    escapeRegex,
+    slugify,
+    makeUniqueSlug,
+    makeListingNumber,
+    addUrlPathToProperty as baseAddUrlPathToProperty,
+} from "../src/utils/propertyHelpers.js";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
 const router = Router();
 
-/* ---------------------- HELPER FUNCTIONS ---------------------- */
-
-/**
- * Escape special regex characters in a string
- */
-function escapeRegex(str) {
-    if (!str) return "";
-    const specialChars = ['\\', '.', '*', '+', '?', '^', '$', '{', '}', '(', ')', '|', '[', ']'];
-    let result = String(str);
-    for (const char of specialChars) {
-        result = result.split(char).join('\\' + char);
-    }
-    return result;
-}
-
-function slugify(text) {
-    return String(text || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)+/g, "");
-}
-
-function randomSuffix(len = 4) {
-    return Math.random().toString(36).substring(2, 2 + len).toUpperCase();
-}
-
-async function makeUniqueSlug(base) {
-    let s = base;
-    let tries = 0;
-    while (tries < 6) {
-        const exists = await Property.findOne({ slug: s }).lean();
-        if (!exists) return s;
-        s = `${base}-${randomSuffix(3)}`;
-        tries++;
-    }
-    return `${base}-${mongoose.Types.ObjectId().toString().slice(-6)}`;
-}
-
-function makeListingNumber() {
-    const dt = new Date();
-    const pad = (n) => String(n).padStart(2, "0");
-    const stamp = `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}${pad(dt.getHours())}${pad(dt.getMinutes())}${pad(dt.getSeconds())}`;
-    return `LIST-${stamp}-${randomSuffix(4)}`;
-}
-
-function generateBuyPropertyUrlPath(property) {
-    if (!property || !property.slug) return null;
-    return `/buy/${property.slug}`;
-}
-
-function addUrlPathToProperty(property) {
-    if (!property) return property;
-    return {
-        ...property,
-        urlPath: generateBuyPropertyUrlPath(property)
-    };
-}
+const addUrlPathToProperty = (property) => baseAddUrlPathToProperty(property, LISTING_TYPES.BUY);
 
 /* ---------------------- BUY ROUTES ---------------------- */
 
@@ -80,28 +32,12 @@ function addUrlPathToProperty(property) {
  * POST /api/properties/buy
  * Create a new buy property
  */
-router.post("/", propertyUpload.fields([
+router.post("/", authenticateToken, propertyUpload.fields([
     { name: "photos", maxCount: 15 },
     { name: "panoramaImages", maxCount: 10 }
 ]), validatePropertyByListingType, async (req, res) => {
     try {
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({
-                success: false,
-                error: "Unauthorized",
-                message: "Provide x-user-id header"
-            });
-        }
-
-        const user = await User.findById(userId).lean();
-        if (!user) {
-            return res.status(401).json({
-                success: false,
-                error: "Unauthorized",
-                message: "Invalid user id"
-            });
-        }
+        const user = req.user;
 
         const body = req.body || {};
 

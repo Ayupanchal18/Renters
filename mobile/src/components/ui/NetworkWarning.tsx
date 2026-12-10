@@ -8,30 +8,36 @@ import { useTheme } from "../../theme/useTheme";
 export default function NetworkWarning() {
   const [isConnected, setIsConnected] = useState<boolean | null>(true);
   const [showBackOnline, setShowBackOnline] = useState(false);
+  const prevConnectedRef = useRef<boolean | null>(true);
+  const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const slideAnim = useRef(new Animated.Value(-100)).current;
   const insets = useSafeAreaInsets();
   const { colors, isDark } = useTheme();
 
   useEffect(() => {
-    // Check initial status
     NetInfo.fetch().then((state) => {
+      prevConnectedRef.current = state.isConnected;
       setIsConnected(state.isConnected);
     });
 
     const unsubscribe = NetInfo.addEventListener((state) => {
-      if (isConnected !== null && isConnected !== state.isConnected) {
+      const prev = prevConnectedRef.current;
+      prevConnectedRef.current = state.isConnected;
+
+      if (prev !== null && prev !== state.isConnected) {
         if (!state.isConnected) {
-          // Went offline
+          if (hideTimeoutRef.current) {
+            clearTimeout(hideTimeoutRef.current);
+            hideTimeoutRef.current = null;
+          }
           setIsConnected(false);
           setShowBackOnline(false);
           showWarning();
         } else {
-          // Came back online
           setIsConnected(true);
           setShowBackOnline(true);
-          
-          // Hide the "Back Online" message after 3 seconds
-          setTimeout(() => {
+          if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
+          hideTimeoutRef.current = setTimeout(() => {
             hideWarning();
           }, 3000);
         }
@@ -40,8 +46,11 @@ export default function NetworkWarning() {
       }
     });
 
-    return () => unsubscribe();
-  }, [isConnected]);
+    return () => {
+      unsubscribe();
+      if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
+    };
+  }, []);
 
   const showWarning = () => {
     Animated.spring(slideAnim, {

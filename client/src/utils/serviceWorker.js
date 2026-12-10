@@ -18,6 +18,11 @@ const isLocalhost = Boolean(
  * @param {Object} config - Configuration options
  */
 export function register(config = {}) {
+    if (import.meta.env.DEV) {
+        unregister();
+        return;
+    }
+
     if ('serviceWorker' in navigator) {
         const publicUrl = new URL(import.meta.env.VITE_PUBLIC_URL || '', window.location.href);
         if (publicUrl.origin !== window.location.origin) {

@@ -9,9 +9,10 @@ class PropertyCache {
         this.ttl = 5 * 60 * 1000; // 5 minutes TTL
 
         // Clean up expired entries every minute
-        setInterval(() => {
+        const cleanupTimer = setInterval(() => {
             this.cleanup();
         }, 60 * 1000);
+        if (cleanupTimer.unref) cleanupTimer.unref();
     }
 
     /**

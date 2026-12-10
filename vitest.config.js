@@ -14,6 +14,9 @@ export default defineConfig({
                 'client/src/utils/**/*.{js,jsx}',
                 'client/src/components/**/*.{js,jsx}',
                 'server/src/**/*.js',
+                'server/routes/**/*.js',
+                'server/models/**/*.js',
+                'shared/**/*.js',
             ],
             exclude: [
                 'node_modules/**',

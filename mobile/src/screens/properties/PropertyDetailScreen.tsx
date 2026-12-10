@@ -15,7 +15,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { LinearGradient } from "expo-linear-gradient";
 import { BlurView } from "expo-blur";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Share2, Heart, MapPin, IndianRupee, Shield, CheckCircle, Clock, Bed, Bath, Sofa, Phone, MessageCircle, Wifi, Car, Dumbbell, Trees, Shield as Security, Camera, Gamepad2, Flame, Home, Users, Zap, Waves, Wind, Sparkles, Calendar } from "lucide-react-native";
+import { ArrowLeft, Share2, Heart, MapPin, IndianRupee, Shield, CheckCircle, CheckCircle2, Clock, Bed, Bath, Sofa, Phone, MessageCircle, Wifi, Car, Dumbbell, Trees, Shield as Security, Camera, Gamepad2, Flame, Home, Users, Zap, Waves, Wind, Calendar } from "lucide-react-native";
 import { fetchPropertyDetail, fetchRentListings, fetchBuyListings } from "../../features/properties/services/propertyService";
 import { addToWishlist, removeFromWishlist } from "../../features/wishlist/services/wishlistService";
 import { useAuth } from "../../features/auth/AuthContext";
@@ -65,65 +65,28 @@ export default function PropertyDetailScreen({ route, navigation }: Props) {
   const [activeCategory, setActiveCategory] = useState<keyof NeighborhoodCategories>("schools");
   const [selectedAmenity, setSelectedAmenity] = useState<AmenityItem | null>(null);
 
-  // Function to get appropriate icon for amenity
   const getAmenityIcon = (amenity: string) => {
     const amenityLower = amenity.toLowerCase();
     const iconProps = { size: 16, color: colors.primary, strokeWidth: 2 };
-
-    if (amenityLower.includes('wifi') || amenityLower.includes('internet')) {
-      return <Wifi {...iconProps} />;
-    }
-    if (amenityLower.includes('parking') || amenityLower.includes('car')) {
-      return <Car {...iconProps} />;
-    }
-    if (amenityLower.includes('gym') || amenityLower.includes('fitness') || amenityLower.includes('exercise')) {
-      return <Dumbbell {...iconProps} />;
-    }
-    if (amenityLower.includes('garden') || amenityLower.includes('park') || amenityLower.includes('green')) {
-      return <Trees {...iconProps} />;
-    }
-    if (amenityLower.includes('security') || amenityLower.includes('guard')) {
-      return <Security {...iconProps} />;
-    }
-    if (amenityLower.includes('cctv') || amenityLower.includes('camera') || amenityLower.includes('surveillance')) {
-      return <Camera {...iconProps} />;
-    }
-    if (amenityLower.includes('play') || amenityLower.includes('game') || amenityLower.includes('recreation')) {
-      return <Gamepad2 {...iconProps} />;
-    }
-    if (amenityLower.includes('fire') || amenityLower.includes('safety') || amenityLower.includes('emergency')) {
-      return <Flame {...iconProps} />;
-    }
-    if (amenityLower.includes('club') || amenityLower.includes('community') || amenityLower.includes('hall')) {
-      return <Home {...iconProps} />;
-    }
-    if (amenityLower.includes('intercom') || amenityLower.includes('communication')) {
-      return <Phone {...iconProps} />;
-    }
-    if (amenityLower.includes('servant') || amenityLower.includes('maid') || amenityLower.includes('staff')) {
-      return <Users {...iconProps} />;
-    }
-    if (amenityLower.includes('power') || amenityLower.includes('backup') || amenityLower.includes('generator')) {
-      return <Zap {...iconProps} />;
-    }
-    if (amenityLower.includes('pool') || amenityLower.includes('swimming')) {
-      return <Waves {...iconProps} />;
-    }
-    if (amenityLower.includes('ac') || amenityLower.includes('air') || amenityLower.includes('conditioning')) {
-      return <Wind {...iconProps} />;
-    }
-    if (amenityLower.includes('meditation') || amenityLower.includes('yoga')) {
-      return <Users {...iconProps} />;
-    }
-    if (amenityLower.includes('tennis') || amenityLower.includes('court') || amenityLower.includes('sport')) {
-      return <Gamepad2 {...iconProps} />;
-    }
-    if (amenityLower.includes('jogging') || amenityLower.includes('track') || amenityLower.includes('running')) {
-      return <Dumbbell {...iconProps} />;
-    }
-    
-    // Default icon for unmatched amenities
-    return <Shield {...iconProps} />;
+    const rules: Array<[string[], React.ComponentType<any>]> = [
+      [["wifi", "internet"], Wifi],
+      [["parking", "car"], Car],
+      [["gym", "fitness", "exercise", "jogging", "track", "running"], Dumbbell],
+      [["garden", "park", "green"], Trees],
+      [["security", "guard"], Security],
+      [["cctv", "camera", "surveillance"], Camera],
+      [["play", "game", "recreation", "tennis", "court", "sport"], Gamepad2],
+      [["fire", "safety", "emergency"], Flame],
+      [["club", "community", "hall"], Home],
+      [["intercom", "communication"], Phone],
+      [["servant", "maid", "staff", "meditation", "yoga"], Users],
+      [["power", "backup", "generator"], Zap],
+      [["pool", "swimming"], Waves],
+      [["ac", "air", "conditioning"], Wind],
+    ];
+    const match = rules.find(([keywords]) => keywords.some((kw) => amenityLower.includes(kw)));
+    const IconComponent = match ? match[1] : CheckCircle2;
+    return <IconComponent {...iconProps} />;
   };
 
   const { data: property, isPending, isError } = useQuery({
@@ -504,7 +467,7 @@ export default function PropertyDetailScreen({ route, navigation }: Props) {
           <View style={styles.paddedSection}>
             <CollapsibleSection 
               title="Amenities" 
-              icon={<Sparkles size={16} color={colors.primary} strokeWidth={2} />}
+              icon={<Sofa size={16} color={colors.primary} strokeWidth={2} />}
             >
               <View style={styles.amenitiesWrap}>
                 {property.amenities.map((amenity, idx) => (

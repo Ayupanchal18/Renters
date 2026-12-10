@@ -153,14 +153,14 @@ export function validateStep(step, formData) {
             if (formData.virtualTour?.type === 'matterport' && formData.virtualTour?.matterportUrl) {
                 try {
                     new URL(formData.virtualTour.matterportUrl);
-                } catch (e) {
+                } catch {
                     errors.matterportUrl = 'Please enter a valid URL (e.g., https://my.matterport.com/show/?m=...)';
                 }
             }
             if (formData.virtualTour?.type === 'video' && formData.virtualTour?.videoUrl) {
                 try {
                     new URL(formData.virtualTour.videoUrl);
-                } catch (e) {
+                } catch {
                     errors.videoUrl = 'Please enter a valid URL (e.g., https://www.youtube.com/watch?v=...)';
                 }
             }
@@ -240,7 +240,7 @@ export function validateFieldInline(fieldName, value, formData) {
             if (value) {
                 try {
                     new URL(value);
-                } catch (e) {
+                } catch {
                     return 'Please enter a valid URL.';
                 }
             }

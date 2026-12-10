@@ -7,7 +7,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { authAPI } from "../lib/api";
 import { setToken, setUser } from "../utils/auth";
 import { useSocket } from "../contexts/SocketContext";
-import { Mail, Lock, ArrowRight, Shield, Sparkles } from "lucide-react";
+import { Mail, Lock, ArrowRight, ShieldCheck, Users } from "lucide-react";
 import SocialLoginButtons from "../components/auth/SocialLoginButtons";
 
 export default function Login() {
@@ -38,13 +38,13 @@ export default function Login() {
                 // Use auth utilities for proper token storage
                 setToken(result.token);
                 setUser(result.user);
-                
+
                 // Keep userId for backward compatibility with existing code
                 localStorage.setItem("userId", result.user.id);
-                
+
                 // Initialize socket connection after successful login
                 initializeSocket();
-                
+
                 // Smart redirect based on admin role & maintenance status
                 if (result.user?.role === "admin") {
                     navigate("/admin", { replace: true });
@@ -85,14 +85,14 @@ export default function Login() {
                     <div className="bg-card/80 backdrop-blur-xl border border-border rounded-2xl shadow-2xl p-6 sm:p-8">
                         {/* Header */}
                         <div className="text-center mb-8">
-                            <img 
-                                src="/Logo1.png" 
-                                alt="Renters Logo" 
+                            <img
+                                src="/Logo1.png"
+                                alt="Renters Logo"
                                 className="w-14 h-14 object-contain"
                             />
                             <h1 className="text-2xl font-bold text-foreground mb-2">Welcome Back</h1>
                             <p className="text-muted-foreground text-sm">
-                                {isRedirectedFromProtectedRoute 
+                                {isRedirectedFromProtectedRoute
                                     ? "Please sign in to continue to your requested page"
                                     : "Sign in to manage your listings and messages"
                                 }
@@ -112,7 +112,7 @@ export default function Login() {
                         {/* Error Message */}
                         {error && (
                             <div className="mb-6 p-3 bg-destructive/10 text-destructive rounded-xl border border-destructive/20 text-sm flex items-center gap-2">
-                                <Shield className="w-4 h-4 flex-shrink-0" />
+                                <Lock className="w-4 h-4 flex-shrink-0" />
                                 {error}
                             </div>
                         )}
@@ -145,8 +145,8 @@ export default function Login() {
                                     <label htmlFor="login-password" className="block text-sm font-medium text-foreground">
                                         Password
                                     </label>
-                                    <Link 
-                                        to="/coming-soon" 
+                                    <Link
+                                        to="/coming-soon"
                                         className="text-xs text-primary hover:text-primary/80 font-medium transition-colors"
                                     >
                                         Forgot Password?
@@ -199,7 +199,7 @@ export default function Login() {
                         </div>
 
                         {/* Social Login Buttons */}
-                        <SocialLoginButtons 
+                        <SocialLoginButtons
                             disabled={loading}
                             onError={(err) => setError(err)}
                         />
@@ -240,12 +240,12 @@ export default function Login() {
                     {/* Trust Badges */}
                     <div className="mt-6 flex items-center justify-center gap-6 text-xs text-muted-foreground">
                         <div className="flex items-center gap-1.5">
-                            <Shield className="w-4 h-4 text-emerald-500" />
+                            <ShieldCheck className="w-4 h-4 text-emerald-500" />
                             <span>Secure Login</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                            <Sparkles className="w-4 h-4 text-amber-500" />
-                            <span>100K+ Users</span>
+                            <Users className="w-4 h-4 text-amber-500" />
+                            <span>Verified Accounts</span>
                         </div>
                     </div>
                 </div>

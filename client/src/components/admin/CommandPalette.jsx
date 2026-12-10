@@ -67,7 +67,9 @@ function saveRecent(item) {
     const filtered = prev.filter(r => r.id !== item.id);
     const next = [serializeItem(item), ...filtered].slice(0, MAX_RECENT);
     localStorage.setItem(RECENT_KEY, JSON.stringify(next));
-  } catch (_) {}
+  } catch (err) {
+    console.warn('Failed to persist recent command:', err);
+  }
 }
 
 function loadRecent() {
@@ -75,7 +77,7 @@ function loadRecent() {
     const raw = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
     // Only keep entries that have a valid iconKey (v2 format)
     return raw.filter(r => r && r.id && r.iconKey && ICON_MAP[r.iconKey]);
-  } catch (_) {
+  } catch {
     return [];
   }
 }
@@ -135,7 +137,9 @@ export default function CommandPalette({ open, onClose }) {
         (data.data.auditLogs || []).forEach(a => items.push({ id: `audit-${a.id}`, label: a.action, sub: a.resourceType,   iconKey: 'ClipboardList',path: '/admin/audit-logs',  group: 'Audit'      }));
         setResults(items);
       }
-    } catch (_) {}
+    } catch (err) {
+      console.warn('Command palette search failed:', err);
+    }
     setLoading(false);
   }, [navigate]);
 

@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   trigger: {
     height: 48,
     borderWidth: 1.5,
-    borderRadius: tokenRadius.md + 4, // 12px
+    borderRadius: tokenRadius.lg,
     paddingHorizontal: 14,
     flexDirection: 'row',
     alignItems: 'center',

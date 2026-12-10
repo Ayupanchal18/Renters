@@ -7,9 +7,21 @@ const IV_LENGTH = 12;
  * Derives a consistent 32-byte key from the environment secret.
  * Hashing the raw key ensures we always obtain a valid 256-bit buffer.
  */
+let ephemeralDevKey = null;
+
 const getEncryptionKey = () => {
-    const rawKey = process.env.SECRET_ENCRYPTION_KEY || "temporary-dev-encryption-key-must-be-replaced-in-prod-32-chars";
-    return crypto.createHash("sha256").update(rawKey).digest();
+    const rawKey = process.env.SECRET_ENCRYPTION_KEY;
+    if (rawKey) {
+        return crypto.createHash("sha256").update(rawKey).digest();
+    }
+    if (process.env.NODE_ENV === "production") {
+        throw new Error("SECRET_ENCRYPTION_KEY environment variable is required in production");
+    }
+    if (!ephemeralDevKey) {
+        console.warn("[crypto] SECRET_ENCRYPTION_KEY not set; using ephemeral in-memory key for this process.");
+        ephemeralDevKey = crypto.randomBytes(32);
+    }
+    return ephemeralDevKey;
 };
 
 /**

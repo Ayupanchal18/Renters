@@ -477,7 +477,7 @@ export const createRateLimiter = (options = {}) => {
     const requests = new Map();
 
     // Clean up old entries periodically
-    setInterval(() => {
+    const cleanupTimer = setInterval(() => {
         const now = Date.now();
         for (const [key, data] of requests.entries()) {
             if (now - data.resetTime > windowMs) {
@@ -485,6 +485,7 @@ export const createRateLimiter = (options = {}) => {
             }
         }
     }, windowMs);
+    if (cleanupTimer.unref) cleanupTimer.unref();
 
     return (req, res, next) => {
         const key = keyGenerator(req);
@@ -567,23 +568,23 @@ export const securityHeaders = (req, res, next) => {
     if (process.env.NODE_ENV === 'development') {
         res.setHeader('Content-Security-Policy',
             "default-src 'self'; " +
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://apis.google.com https://connect.facebook.net; " +
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://apis.google.com https://connect.facebook.net https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; " +
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; " +
             "font-src 'self' https://fonts.gstatic.com; " +
             "img-src 'self' data: https: blob:; " +
-            "connect-src 'self' ws: wss: https://api.bigdatacloud.net https://accounts.google.com https://oauth2.googleapis.com https://graph.facebook.com https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://nominatim.openstreetmap.org https://cdnjs.cloudflare.com https://res.cloudinary.com https://*.cloudinary.com; " +
+            "connect-src 'self' ws: wss: https://api.bigdatacloud.net https://accounts.google.com https://oauth2.googleapis.com https://graph.facebook.com https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://nominatim.openstreetmap.org https://cdnjs.cloudflare.com https://res.cloudinary.com https://*.cloudinary.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.clarity.ms https://*.clarity.ms; " +
             "frame-src 'self' https://maps.google.com https://www.google.com https://*.google.com https://www.openstreetmap.org https://*.openstreetmap.org https://accounts.google.com https://www.facebook.com; " +
             "worker-src 'self' blob:;"
         );
     } else {
-        // Stricter CSP for production (still allows OAuth)
+        // Stricter CSP for production (still allows OAuth & analytics)
         res.setHeader('Content-Security-Policy',
             "default-src 'self'; " +
-            "script-src 'self' 'unsafe-inline' https://accounts.google.com https://apis.google.com https://connect.facebook.net; " +
+            "script-src 'self' 'unsafe-inline' https://accounts.google.com https://apis.google.com https://connect.facebook.net https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; " +
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; " +
             "font-src 'self' https://fonts.gstatic.com; " +
             "img-src 'self' data: https: blob:; " +
-            "connect-src 'self' https://api.bigdatacloud.net https://accounts.google.com https://oauth2.googleapis.com https://graph.facebook.com https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://nominatim.openstreetmap.org https://cdnjs.cloudflare.com https://res.cloudinary.com https://*.cloudinary.com; " +
+            "connect-src 'self' https://api.bigdatacloud.net https://accounts.google.com https://oauth2.googleapis.com https://graph.facebook.com https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://nominatim.openstreetmap.org https://cdnjs.cloudflare.com https://res.cloudinary.com https://*.cloudinary.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.clarity.ms https://*.clarity.ms; " +
             "frame-src 'self' https://maps.google.com https://www.google.com https://*.google.com https://www.openstreetmap.org https://*.openstreetmap.org https://accounts.google.com https://www.facebook.com; " +
             "worker-src 'self' blob:;"
         );

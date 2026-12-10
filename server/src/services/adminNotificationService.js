@@ -85,19 +85,23 @@ export class AdminNotificationService {
      * Start the notification processor
      */
     startNotificationProcessor() {
+        if (process.env.NODE_ENV === 'test') return;
+
         // Process notification queue every 30 seconds
-        setInterval(() => {
+        const queueTimer = setInterval(() => {
             this.processNotificationQueue().catch(error => {
                 console.error('Error processing notification queue:', error);
             });
         }, 30 * 1000);
+        if (queueTimer.unref) queueTimer.unref();
 
         // Check for escalation notifications every 5 minutes
-        setInterval(() => {
+        const escalationTimer = setInterval(() => {
             this.checkEscalationNotifications().catch(error => {
                 console.error('Error checking escalation notifications:', error);
             });
         }, 5 * 60 * 1000);
+        if (escalationTimer.unref) escalationTimer.unref();
     }
 
     /**

@@ -247,8 +247,6 @@ export class PropertyDataValidator {
         if (!phone) return false;
         // Basic validation: checks for 10-15 digits, allowing optional +, -, spaces, parentheses
         const phoneRegex = /^(\+\d{1,3}[- ]?)?\(?\d{3}\)?[- ]?\d{3}[- ]?\d{4}$/;
-        // Also allow simple 10 digit numbers
-        const simplePhoneRegex = /^\d{10,15}$/;
 
         // Remove non-digit characters for simple check
         const digitsOnly = phone.replace(/\D/g, '');

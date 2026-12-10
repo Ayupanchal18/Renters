@@ -1,36 +1,27 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { useTheme as useNextTheme } from "next-themes";
 
-const ThemeContext = createContext();
+/**
+ * Unified theme hook backed by next-themes so admin and public routes
+ * share a single source of truth ("theme" storageKey & .dark class).
+ */
+export function useTheme() {
+  const { theme, resolvedTheme, setTheme } = useNextTheme();
+  const activeTheme = resolvedTheme || theme || "light";
+
+  const toggleTheme = () => {
+    setTheme(activeTheme === "dark" ? "light" : "dark");
+  };
+
+  return {
+    theme: activeTheme,
+    resolvedTheme,
+    setTheme,
+    toggleTheme,
+  };
+}
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem('adminTheme') || 'light'
-  );
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    // Also sync with Tailwind dark class
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    localStorage.setItem('adminTheme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => setTheme(t => t === 'light' ? 'dark' : 'light');
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return children;
 }
 
-export function useTheme() {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error('useTheme must be used within ThemeProvider');
-  return ctx;
-}
-
-export default ThemeContext;
+export default { useTheme, ThemeProvider };

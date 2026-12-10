@@ -30,7 +30,7 @@ import {
     filterStateToUrlParams, 
     urlParamsToFilterState 
 } from "../utils/filterStateSynchronization";
-import { SlidersHorizontal, X, Sparkles } from "lucide-react";
+import { SlidersHorizontal, X, Check } from "lucide-react";
 
 export default function ListingsPage() {
     const dispatch = useDispatch();
@@ -343,7 +343,7 @@ export default function ListingsPage() {
                                         onClick={() => setMobileFiltersOpen(false)}
                                         className="w-full py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
                                     >
-                                        <Sparkles className="w-4 h-4" />
+                                        <Check className="w-4 h-4" />
                                         Show {getCurrentProperties().length} Results
                                     </button>
                                 </div>

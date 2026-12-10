@@ -4,6 +4,14 @@ import jwt from "jsonwebtoken";
 
 const router = Router();
 
+const getDrmSecret = () => {
+    const secret = process.env.DRM_JWT_SECRET || process.env.JWT_SECRET;
+    if (!secret) {
+        throw new Error("DRM_JWT_SECRET or JWT_SECRET environment variable is required");
+    }
+    return secret;
+};
+
 /**
  * POST /api/drm/token
  * Generate a short-lived DRM authorization token for video streaming & media playback
@@ -12,9 +20,7 @@ router.post("/token", authenticateToken, async (req, res) => {
     try {
         const { mediaId, contentId } = req.body;
         const targetId = mediaId || contentId || "media_default";
-
-        // Secret for signing DRM tokens
-        const drmSecret = process.env.DRM_JWT_SECRET || process.env.JWT_SECRET || "renters_drm_secret_key_2026";
+        const drmSecret = getDrmSecret();
 
         // Generate a 1-hour short-lived DRM session token
         const drmToken = jwt.sign(
@@ -64,12 +70,12 @@ router.post("/license", async (req, res) => {
         }
 
         const drmToken = authHeader.split(" ")[1];
-        const drmSecret = process.env.DRM_JWT_SECRET || process.env.JWT_SECRET || "renters_drm_secret_key_2026";
+        const drmSecret = getDrmSecret();
 
         let decoded;
         try {
             decoded = jwt.verify(drmToken, drmSecret);
-        } catch (err) {
+        } catch {
             return res.status(403).json({
                 success: false,
                 error: "EXPIRED_DRM_TOKEN",

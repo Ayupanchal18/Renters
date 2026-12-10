@@ -6,7 +6,6 @@ import {
   logoutUser,
   fetchCurrentUser,
   socialLoginUser,
-  refreshAccessToken,
 } from "./services/authService";
 import { getAccessToken, clearTokens } from "./services/tokenStorage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -91,25 +90,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     })();
   }, []);
-
-  // Background token refresh - check every 5 minutes
-  useEffect(() => {
-    if (!user || !token) return;
-
-    const interval = setInterval(async () => {
-      try {
-        const newToken = await refreshAccessToken();
-        if (newToken && newToken !== token) {
-          setToken(newToken);
-        }
-      } catch (error) {
-        console.warn("Background token refresh failed:", error);
-        // Don't logout on background refresh failure - let the API interceptor handle it
-      }
-    }, 5 * 60 * 1000); // 5 minutes
-
-    return () => clearInterval(interval);
-  }, [user, token]);
 
   // Manage socket connection lifecycle based on auth token
   useEffect(() => {

@@ -1,11 +1,13 @@
 import React from "react";
 import { Toaster as Sonner } from "sonner";
+import { useTheme } from "next-themes";
 
-// Simple Sonner wrapper without hooks - uses system theme detection
 const Toaster = (props) => {
+    const { resolvedTheme } = useTheme();
+
     return (
         <Sonner
-            theme={undefined}
+            theme={resolvedTheme === "dark" ? "dark" : "light"}
             className="toaster group"
             toastOptions={{
                 classNames: {

@@ -49,7 +49,8 @@ module.exports = {
           foreground: "hsl(var(--success-foreground))",
         },
         error: {
-          DEFAULT: "hsl(var(--error))",
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
         },
         warning: {
           DEFAULT: "hsl(var(--warning))",
@@ -83,14 +84,14 @@ module.exports = {
         text: "hsl(var(--foreground))",
 
         sidebar: {
-          DEFAULT: "hsl(var(--sidebar))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
+          DEFAULT: "var(--sidebar)",
+          foreground: "var(--sidebar-foreground)",
+          primary: "var(--sidebar-primary)",
+          "primary-foreground": "var(--sidebar-primary-foreground)",
+          accent: "var(--sidebar-accent)",
+          "accent-foreground": "var(--sidebar-accent-foreground)",
+          border: "var(--sidebar-border)",
+          ring: "var(--sidebar-ring)",
         },
 
         // RT-SYS Design Token Colors (opacity-modifier safe)
@@ -127,15 +128,8 @@ module.exports = {
         },
       },
 
-      // Custom spacing scale (4/8/12/16/24/32px)
+      // RT-SYS fluid spacing tokens (preserve Tailwind's default spacing scale)
       spacing: {
-        'xs': 'var(--spacing-xs)',
-        'sm': 'var(--spacing-sm)',
-        'md': 'var(--spacing-md)',
-        'lg': 'var(--spacing-lg)',
-        'xl': 'var(--spacing-xl)',
-        '2xl': 'var(--spacing-2xl)',
-        // RT-SYS fluid spacing tokens
         'rt-xs':  'var(--rt-sys-spacing-xs)',
         'rt-sm':  'var(--rt-sys-spacing-sm)',
         'rt-md':  'var(--rt-sys-spacing-md)',
@@ -144,13 +138,9 @@ module.exports = {
         'rt-2xl': 'var(--rt-sys-spacing-2xl)',
       },
 
-      // Custom box-shadow values including glow effect
+      // RT-SYS shadow tokens (preserve Tailwind's default shadow-sm/md/lg scale)
       boxShadow: {
-        'sm': 'var(--shadow-sm)',
-        'md': 'var(--shadow-md)',
-        'lg': 'var(--shadow-lg)',
-        'glow': 'var(--shadow-glow)',
-        // RT-SYS shadow tokens
+        'glow': 'var(--rt-sys-shadow-glow)',
         'soft': 'var(--rt-sys-shadow-soft)',
         'rt-glow': 'var(--rt-sys-shadow-glow)',
       },

@@ -66,7 +66,8 @@ const QUICK_SERVICES = [
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 export default function AiAssistantModal() {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const navigation = useNavigation<NavigationProp>();
   const [modalVisible, setModalVisible] = useState(false);
   const [input, setInput] = useState("");
@@ -464,7 +465,8 @@ export default function AiAssistantModal() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: ReturnType<typeof useTheme>["colors"]) =>
+  StyleSheet.create({
   fab: {
     position: "absolute",
     bottom: 24,
@@ -474,9 +476,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 30,
-    backgroundColor: "#1d4ed8",
+    backgroundColor: colors.primary,
     elevation: 8,
-    shadowColor: "#1d4ed8",
+    shadowColor: colors.primary,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.4,
     shadowRadius: 8,
@@ -486,7 +488,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     justifyContent: "center",
     alignItems: "center",
     marginRight: 8,
@@ -500,7 +502,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: "#4ade80",
+    backgroundColor: colors.success,
     marginLeft: 8,
   },
   modalOverlay: {
@@ -512,13 +514,13 @@ const styles = StyleSheet.create({
     height: "84%",
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     overflow: "hidden",
   },
   header: {
     paddingHorizontal: 18,
     paddingVertical: 16,
-    backgroundColor: "#1d4ed8",
+    backgroundColor: colors.primary,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -532,7 +534,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -543,7 +545,7 @@ const styles = StyleSheet.create({
   },
   headerSubtitle: {
     fontSize: 11,
-    color: "#dbeafe",
+    color: "rgba(255,255,255,0.85)",
     marginTop: 1,
   },
   headerActions: {
@@ -557,22 +559,22 @@ const styles = StyleSheet.create({
   messagesList: {
     flex: 1,
     paddingHorizontal: 16,
-    backgroundColor: "#f8fafc",
+    backgroundColor: colors.background,
   },
   dateHeaderContainer: {
     alignSelf: "center",
     marginVertical: 8,
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: colors.border,
   },
   dateHeaderText: {
     fontSize: 10,
     fontWeight: "600",
-    color: "#94a3b8",
+    color: colors.textSecondary,
   },
   messageBlock: {
     marginVertical: 6,
@@ -591,9 +593,9 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     borderWidth: 2,
-    borderColor: "#1d4ed8",
+    borderColor: colors.primary,
     justifyContent: "center",
     alignItems: "center",
     marginTop: 2,
@@ -613,14 +615,14 @@ const styles = StyleSheet.create({
     borderRadius: 18,
   },
   userBubble: {
-    backgroundColor: "#1d4ed8",
+    backgroundColor: colors.primary,
     borderTopRightRadius: 2,
   },
   aiBubble: {
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 2,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: colors.border,
   },
   messageText: {
     fontSize: 13,
@@ -630,7 +632,7 @@ const styles = StyleSheet.create({
     color: "#ffffff",
   },
   aiText: {
-    color: "#1e293b",
+    color: colors.textPrimary,
   },
   userBubbleFooter: {
     flexDirection: "row",
@@ -641,11 +643,11 @@ const styles = StyleSheet.create({
   },
   userTimeText: {
     fontSize: 9,
-    color: "#bfdbfe",
+    color: "rgba(255,255,255,0.8)",
   },
   aiTimestampText: {
     fontSize: 10,
-    color: "#94a3b8",
+    color: colors.textSecondary,
     marginTop: 4,
     marginLeft: 4,
   },
@@ -660,9 +662,9 @@ const styles = StyleSheet.create({
     width: "48%",
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#3b82f6",
+    borderColor: colors.primary,
     paddingHorizontal: 10,
     paddingVertical: 10,
     borderRadius: 12,
@@ -671,7 +673,7 @@ const styles = StyleSheet.create({
   quickGridButtonText: {
     fontSize: 11,
     fontWeight: "600",
-    color: "#1d4ed8",
+    color: colors.primary,
     flex: 1,
   },
   cardsContainer: {
@@ -681,11 +683,11 @@ const styles = StyleSheet.create({
   },
   propertyCard: {
     flexDirection: "row",
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     borderRadius: 14,
     padding: 10,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: colors.border,
     alignItems: "center",
     gap: 12,
   },
@@ -700,7 +702,7 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 13,
     fontWeight: "700",
-    color: "#0f172a",
+    color: colors.textPrimary,
   },
   locationRow: {
     flexDirection: "row",
@@ -710,7 +712,7 @@ const styles = StyleSheet.create({
   },
   cardLocation: {
     fontSize: 11,
-    color: "#64748b",
+    color: colors.textSecondary,
   },
   cardBottomRow: {
     flexDirection: "row",
@@ -721,12 +723,12 @@ const styles = StyleSheet.create({
   cardPrice: {
     fontSize: 12,
     fontWeight: "700",
-    color: "#1d4ed8",
+    color: colors.primary,
   },
   viewBadge: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#1d4ed8",
+    backgroundColor: colors.primary,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 8,
@@ -741,40 +743,40 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     padding: 10,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: colors.border,
     alignSelf: "flex-start",
     marginLeft: 40,
     marginTop: 6,
   },
   loadingText: {
     fontSize: 11,
-    color: "#64748b",
+    color: colors.textSecondary,
     fontStyle: "italic",
   },
   inputSection: {
     padding: 12,
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     borderTopWidth: 1,
-    borderTopColor: "#f1f5f9",
+    borderTopColor: colors.border,
   },
   inputPillContainer: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.input,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: "#cbd5e1",
+    borderColor: colors.border,
     paddingHorizontal: 14,
     paddingVertical: 4,
   },
   input: {
     flex: 1,
     fontSize: 13,
-    color: "#0f172a",
+    color: colors.textPrimary,
     paddingVertical: 8,
   },
   attachmentBtn: {
@@ -784,7 +786,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: "#1d4ed8",
+    backgroundColor: colors.primary,
     justifyContent: "center",
     alignItems: "center",
     marginLeft: 4,
@@ -799,6 +801,6 @@ const styles = StyleSheet.create({
   poweredFooterText: {
     fontSize: 10,
     fontWeight: "500",
-    color: "#94a3b8",
+    color: colors.textSecondary,
   },
 });

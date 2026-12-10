@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
-import { Sparkles, Edit2, Mail, Phone, MapPin, Calendar } from "lucide-react-native";
+import { UserRound, Edit2, Mail, Phone, MapPin, Calendar } from "lucide-react-native";
 import { useTheme } from "../../../theme/useTheme";
 import { User } from "../../../types/types";
 
@@ -30,7 +30,7 @@ export default function PersonalInfoSection({ user, onEditPress }: Props) {
       <View style={styles.headerRow}>
         <View style={styles.headerLeft}>
           <View style={[styles.headerIconWrap, { backgroundColor: colors.primary }]}>
-            <Sparkles size={18} color="#ffffff" />
+            <UserRound size={18} color="#ffffff" />
           </View>
           <View>
             <Text style={styles.title}>Personal Information</Text>

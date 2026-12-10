@@ -7,6 +7,7 @@ import enhancedOTPManager from "../src/services/enhancedOTPManager.js";
 import configurationValidator from "../src/services/configurationValidator.js";
 import { connectDB } from "../src/config/db.js";
 import { logVerificationEvent } from "../src/utils/auditUtils.js";
+import { authenticateToken } from "../src/middleware/security.js";
 
 const router = Router();
 
@@ -30,7 +31,7 @@ const DIAGNOSTIC_RATE_LIMIT_WINDOW = 10 * 60 * 1000; // 10 minutes
 const MAX_DIAGNOSTIC_REQUESTS_PER_WINDOW = 5;
 
 const diagnosticRateLimitMiddleware = (req, res, next) => {
-    const userId = req.headers["x-user-id"];
+    const userId = req.user?._id?.toString();
     const ip = req.ip || req.connection.remoteAddress;
     const key = userId || ip;
 
@@ -332,18 +333,11 @@ const generateEscalationPaths = (diagnostics) => {
 };
 
 /* ---------------------- GET USER DIAGNOSTICS ENDPOINT ---------------------- */
-router.get("/", async (req, res) => {
+router.get("/", authenticateToken, async (req, res) => {
     try {
         await connectDB();
 
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({
-                success: false,
-                error: "Unauthorized",
-                message: "Authentication required"
-            });
-        }
+        const userId = req.user._id.toString();
 
         const method = req.query.method;
         const contact = req.query.contact;
@@ -396,18 +390,11 @@ router.get("/", async (req, res) => {
 });
 
 /* ---------------------- TEST CONNECTIVITY ENDPOINT ---------------------- */
-router.post("/test-connectivity", diagnosticRateLimitMiddleware, async (req, res) => {
+router.post("/test-connectivity", authenticateToken, diagnosticRateLimitMiddleware, async (req, res) => {
     try {
         await connectDB();
 
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({
-                success: false,
-                error: "Unauthorized",
-                message: "Authentication required"
-            });
-        }
+        const userId = req.user._id.toString();
 
         const data = connectivityTestSchema.parse(req.body);
         const { method, contact } = data;
@@ -557,18 +544,11 @@ router.post("/test-connectivity", diagnosticRateLimitMiddleware, async (req, res
 });
 
 /* ---------------------- SUBMIT DIAGNOSTIC REPORT ENDPOINT ---------------------- */
-router.post("/report", diagnosticRateLimitMiddleware, async (req, res) => {
+router.post("/report", authenticateToken, diagnosticRateLimitMiddleware, async (req, res) => {
     try {
         await connectDB();
 
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({
-                success: false,
-                error: "Unauthorized",
-                message: "Authentication required"
-            });
-        }
+        const userId = req.user._id.toString();
 
         const data = diagnosticReportSchema.parse(req.body);
         const { type, description, deliveryId, contact, method } = data;
@@ -651,18 +631,11 @@ router.post("/report", diagnosticRateLimitMiddleware, async (req, res) => {
 });
 
 /* ---------------------- GET DELIVERY TROUBLESHOOTING ENDPOINT ---------------------- */
-router.get("/troubleshoot/:deliveryId", async (req, res) => {
+router.get("/troubleshoot/:deliveryId", authenticateToken, async (req, res) => {
     try {
         await connectDB();
 
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({
-                success: false,
-                error: "Unauthorized",
-                message: "Authentication required"
-            });
-        }
+        const userId = req.user._id.toString();
 
         const { deliveryId } = req.params;
 

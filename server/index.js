@@ -7,14 +7,12 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import compression from "compression";
 import http from "http";
-import propertiesRouter from "./routes/properties.js";
 import { createAuditMiddleware } from "./src/middleware/auditLogger.js";
 import apiErrorHandler from "./src/middleware/errorHandler.js";
 import {
     addRequestId,
     securityHeaders,
     enforceHttps,
-    errorHandler,
     createRateLimiter
 } from "./src/middleware/security.js";
 import { createRequestLogger } from "./src/middleware/requestLogger.js";
@@ -36,11 +34,7 @@ const __dirname = path.dirname(__filename);
 export default async function createServer(devMode = false) {
 
     const app = express();
-    
-
-
-    // Create http server for both dev and production to support Socket.IO
-    const httpServer = http.createServer(app);
+    const httpServer = devMode ? null : http.createServer(app);
 
     // HTTPS enforcement in production
     if (process.env.NODE_ENV === 'production') {
@@ -86,22 +80,11 @@ export default async function createServer(devMode = false) {
                 }
             }
 
-            // Allow Railway deployment origins (production)
-            if (origin.includes('.railway.app')) {
+            // Check if origin is in explicit allowed list (or CLIENT_URL)
+            if (process.env.CLIENT_URL && origin === process.env.CLIENT_URL) {
                 return callback(null, true);
             }
 
-            // Allow Netlify deployment origins
-            if (origin.includes('.netlify.app')) {
-                return callback(null, true);
-            }
-
-            // Allow Vercel deployment origins
-            if (origin.includes('.vercel.app')) {
-                return callback(null, true);
-            }
-
-            // Check if origin is in allowed list or wildcard is set
             if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
                 return callback(null, true);
             }
@@ -142,8 +125,8 @@ export default async function createServer(devMode = false) {
             if (req[key] && typeof req[key] === 'object') {
                 try {
                     sanitizeFn(req[key], { replaceWith: '_' });
-                } catch (e) {
-                    // Fail-silent to prevent any server crash
+                } catch (err) {
+                    console.warn(`Failed to sanitize req.${key}:`, err.message);
                 }
             }
         });
@@ -353,36 +336,20 @@ export default async function createServer(devMode = false) {
     }
 
     // -------------------------
-    //   INITIALIZE SOCKET.IO
+    //   INITIALIZE SOCKET.IO (production only; Vite attaches Socket.IO in dev)
     // -------------------------
-    try {
-        const { setupSocket } = await import("./socket.js");
-        setupSocket(httpServer);
-        console.log("✅ Socket.IO server initialized");
-    } catch (err) {
-        console.warn("Socket.IO initialization failed:", err);
+    if (!devMode && httpServer) {
+        try {
+            const { setupSocket } = await import("./socket.js");
+            setupSocket(httpServer);
+            console.log("✅ Socket.IO server initialized");
+        } catch (err) {
+            console.warn("Socket.IO initialization failed:", err);
+        }
     }
 
-    // -------------------------
-    //   START CMS SCHEDULER
-    // -------------------------
-    try {
-        const { startPublishScheduler } = await import("./src/jobs/publishScheduler.js");
-        startPublishScheduler();
-    } catch (err) {
-        console.warn("CMS scheduler initialization failed:", err);
-    }
-
-    // In development mode, don't add catch-all error handlers
-    // Let Vite handle non-API routes
-    // Note: In production, static files and catch-all are handled in start.js
-    // so we only add error handler here, not notFoundHandler
     // Centralized API error handler (always format API errors as JSON)
     app.use("/api", apiErrorHandler);
-
-    if (!devMode) {
-        app.use(errorHandler);
-    }
 
     // Return app for dev mode, or object with app and httpServer for production
     return devMode ? app : { app, httpServer };

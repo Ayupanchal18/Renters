@@ -29,7 +29,7 @@ const RATE_LIMIT_WINDOW = 15 * 60 * 1000; // 15 minutes
 const MAX_REQUESTS_PER_WINDOW = 5;
 
 const rateLimitMiddleware = (req, res, next) => {
-    const userId = req.headers["x-user-id"];
+    const userId = req.user?._id?.toString();
     const ip = req.ip || req.connection.remoteAddress;
     const key = userId || ip;
 
@@ -181,7 +181,7 @@ router.post("/send-otp", authenticateToken, rateLimitMiddleware, async (req, res
     } catch (error) {
         console.error("Send OTP error:", error);
 
-        const userId = req.headers["x-user-id"];
+        const userId = req.user?._id?.toString();
         if (userId) {
             await logVerificationEvent(userId, req.body?.type || 'unknown', 'otp_send_failed', false, {
                 error: error.message
@@ -281,7 +281,7 @@ router.post("/verify-otp", authenticateToken, rateLimitMiddleware, async (req, r
     } catch (error) {
         console.error("Verify OTP error:", error);
 
-        const userId = req.headers["x-user-id"];
+        const userId = req.user?._id?.toString();
         if (userId) {
             await logVerificationEvent(userId, req.body?.type || 'unknown', 'verification_failed', false, {
                 error: error.message

@@ -11,7 +11,7 @@ import SEOHead from "../components/seo/SEOHead";
 import propertyService from "../api/propertyService";
 import wishlistService from "../api/wishlistService";
 import { isAuthenticated } from "../utils/auth";
-import { SlidersHorizontal, X, Sparkles, Building2, Map as MapIcon } from "lucide-react";
+import { SlidersHorizontal, X, Check, Building2, Map as MapIcon } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../components/ui/dialog";
 import PropertyMap from "../components/all_listing/PropertyMap";
 
@@ -423,7 +423,7 @@ export default function BuyListings() {
             <SEOHead
                 title={seoTitle}
                 description={seoDescription}
-                url={typeof window !== 'undefined' ? `${window.location.origin}/buy-listings` : 'https://renters.com/buy-listings'}
+                url={typeof window !== 'undefined' ? `${window.location.origin}/buy-properties` : 'https://renters.com/buy-properties'}
                 type="website"
             />
             <Navbar />
@@ -501,7 +501,7 @@ export default function BuyListings() {
                                         onClick={() => setMobileFiltersOpen(false)}
                                         className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
                                     >
-                                        <Sparkles className="w-4 h-4" />
+                                        <Check className="w-4 h-4" />
                                         Show {properties.length} Results
                                     </button>
                                 </div>

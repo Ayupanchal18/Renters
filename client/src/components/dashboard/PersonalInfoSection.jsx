@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { User, Phone, Mail, Edit2, Sparkles } from "lucide-react";
+import { User, UserRound, Phone, Mail, Edit2 } from "lucide-react";
 import EditModal from "../../model/EditModal";
 import { getToken, setUser as setUserInStorage, getUser } from "../../utils/auth";
 import { showSuccessToast, showErrorToast } from "../../utils/toastNotifications";
@@ -75,7 +75,7 @@ export default function PersonalInfoSection({ user }) {
             <div className="flex items-center justify-between p-3 sm:p-4 border-b border-border bg-muted/30">
                 <div className="flex items-center gap-2 sm:gap-3">
                     <div className="p-1.5 sm:p-2 bg-primary/10 rounded-lg sm:rounded-xl">
-                        <Sparkles size={16} className="text-primary sm:w-5 sm:h-5" />
+                        <UserRound size={16} className="text-primary sm:w-5 sm:h-5" />
                     </div>
                     <div>
                         <h3 className="text-sm sm:text-base font-bold text-foreground">

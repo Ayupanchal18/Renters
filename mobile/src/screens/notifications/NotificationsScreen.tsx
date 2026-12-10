@@ -100,7 +100,9 @@ export default function NotificationsScreen() {
       setNotifications(prev =>
         prev.map(n => n._id === notification._id ? { ...n, read: true } : n)
       );
-    } catch(e) {}
+    } catch (err) {
+      console.warn("Failed to mark notification as read:", err);
+    }
   }, [isGuest, user]);
 
   const handleMarkAllAsRead = useCallback(async () => {

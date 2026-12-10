@@ -7,7 +7,7 @@ import ProfileScreen from "../screens/profile/ProfileScreen";
 import { useTheme } from "../theme/useTheme";
 import { Text, StyleSheet, View, Image, TouchableOpacity } from "react-native";
 import { BlurView } from "expo-blur";
-import { Home, Search, Heart, User, Banknote, Key, Bell, MessageSquare } from "lucide-react-native";
+import { Home, Search, Heart, User, IndianRupee, KeyRound, Bell, MessageSquare } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { hslToHex } from "../utils/colors";
@@ -23,9 +23,9 @@ function TabIcon({ name, focused, type, colors }: { name: string; focused: boole
     case "HomeTab":
       return <Home size={size} color={color} />;
     case "RentTab":
-      return <Key size={size} color={color} />;
+      return <KeyRound size={size} color={color} />;
     case "BuyTab":
-      return <Banknote size={size} color={color} />;
+      return <IndianRupee size={size} color={color} />;
     case "WishlistTab":
       return <Heart size={size} color={color} />;
     case "ProfileTab":

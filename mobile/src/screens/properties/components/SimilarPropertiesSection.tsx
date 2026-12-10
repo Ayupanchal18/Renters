@@ -8,7 +8,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { useQuery } from "@tanstack/react-query";
-import { Sparkles, MapPin, Tag } from "lucide-react-native";
+import { Building2, MapPin, Tag } from "lucide-react-native";
 import { useTheme } from "../../../theme/useTheme";
 import PropertyCard from "../../../components/ui/PropertyCard";
 import { fetchSimilarProperties } from "../../../features/properties/services/propertyService";
@@ -77,7 +77,7 @@ export default function SimilarPropertiesSection({ property, type, navigation }:
       <View style={styles.header}>
         <View style={styles.titleRow}>
           <View style={styles.iconContainer}>
-            <Sparkles size={16} color={colors.primary} />
+            <Building2 size={16} color={colors.primary} />
           </View>
           <Text style={styles.title}>Similar Properties</Text>
         </View>

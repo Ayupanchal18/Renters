@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, ScrollView, Image, Dimensions, StyleSheet, Text, Pressable, Modal } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { X, Grid3X3 } from 'lucide-react-native';
-import { colors } from '../../theme/tokens';
+import { useTheme } from '../../theme/useTheme';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 const FALLBACK_IMAGE = 'https://via.placeholder.com/800x600?text=No+Image';
@@ -13,6 +13,8 @@ interface ImageGalleryProps {
 }
 
 export default function ImageGallery({ images, title }: ImageGalleryProps) {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -175,22 +177,23 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    height: 420,
-    width: SCREEN_WIDTH,
-    position: 'relative',
-    backgroundColor: '#0F172A',
-  },
-  placeholder: {
-    backgroundColor: '#f2f4f7',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  placeholderText: {
-    color: '#98a2b3',
-    fontSize: 14,
-  },
+const getStyles = (colors: ReturnType<typeof useTheme>["colors"]) =>
+  StyleSheet.create({
+    container: {
+      height: 420,
+      width: SCREEN_WIDTH,
+      position: 'relative',
+      backgroundColor: colors.background,
+    },
+    placeholder: {
+      backgroundColor: colors.surface,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    placeholderText: {
+      color: colors.textSecondary,
+      fontSize: 14,
+    },
   
   // Single image layout
   singleImageContainer: {

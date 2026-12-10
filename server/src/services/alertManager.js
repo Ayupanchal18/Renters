@@ -43,33 +43,39 @@ export class AlertManager {
      * Start automated monitoring and alert generation
      */
     startMonitoring() {
+        if (process.env.NODE_ENV === 'test') return;
+
         // Check delivery metrics every 5 minutes
-        setInterval(() => {
+        const metricsTimer = setInterval(() => {
             this.checkDeliveryMetrics().catch(error => {
                 console.error('Error checking delivery metrics:', error);
             });
         }, 5 * 60 * 1000);
+        if (metricsTimer.unref) metricsTimer.unref();
 
         // Check service health every 2 minutes
-        setInterval(() => {
+        const healthTimer = setInterval(() => {
             this.checkServiceHealth().catch(error => {
                 console.error('Error checking service health:', error);
             });
         }, 2 * 60 * 1000);
+        if (healthTimer.unref) healthTimer.unref();
 
         // Process alert escalations every 10 minutes
-        setInterval(() => {
+        const escalationTimer = setInterval(() => {
             this.processEscalations().catch(error => {
                 console.error('Error processing escalations:', error);
             });
         }, 10 * 60 * 1000);
+        if (escalationTimer.unref) escalationTimer.unref();
 
         // Clean up resolved alerts older than 30 days
-        setInterval(() => {
+        const cleanupTimer = setInterval(() => {
             this.cleanupOldAlerts().catch(error => {
                 console.error('Error cleaning up old alerts:', error);
             });
         }, 24 * 60 * 60 * 1000); // Daily cleanup
+        if (cleanupTimer.unref) cleanupTimer.unref();
     }
 
     /**

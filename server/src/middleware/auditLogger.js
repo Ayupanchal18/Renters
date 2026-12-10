@@ -117,9 +117,10 @@ class AuditLogger {
      * Start the batch processor with interval
      */
     startBatchProcessor() {
-        setInterval(async () => {
+        const timer = setInterval(async () => {
             await this.processBatch();
         }, this.flushInterval);
+        if (timer.unref) timer.unref();
     }
 
     /**

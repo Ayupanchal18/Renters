@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { isAuthenticated, getToken, getUser, setUser as setUserInStorage } from "../utils/auth";
 import { propertiesAPI } from "../lib/api";
 import { showSuccessToast, showErrorToast } from "../utils/toastNotifications";
-import { Sparkles, Calendar } from "lucide-react";
+import { LayoutDashboard, Calendar } from "lucide-react";
 import { calculateProfileCompletion } from "../utils/profileCompletion";
 
 // Lazy load heavy components
@@ -268,7 +268,7 @@ const Dashboard = React.memo(function Dashboard() {
                 <div className="mb-4 sm:mb-8">
                     <div className="flex items-center gap-2 mb-1 sm:mb-2">
                         <div className="p-1.5 sm:p-2 bg-primary/10 rounded-lg sm:rounded-xl">
-                            <Sparkles className="w-4 h-4 sm:w-6 sm:h-6 text-primary" />
+                            <LayoutDashboard className="w-4 h-4 sm:w-6 sm:h-6 text-primary" />
                         </div>
                         <span className="text-xs sm:text-sm font-medium text-primary bg-primary/5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">
                             Dashboard

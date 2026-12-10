@@ -143,17 +143,6 @@ export const authenticateAdmin = async (req, res, next) => {
                     return next();
                 }
             }
-
-            if (userId) {
-                await connectDB();
-                const user = await User.findById(userId).lean();
-
-                if (user && adminRoles.includes(user.role)) {
-                    req.user = user;
-                    req.adminAuth = true;
-                    return next();
-                }
-            }
         }
 
         // Token is required
@@ -170,11 +159,13 @@ export const authenticateAdmin = async (req, res, next) => {
         try {
             decoded = verifyToken(token);
         } catch (error) {
-            // Force logout on expired token
+            const isExpired = error?.name === "TokenExpiredError";
             return res.status(401).json({
                 success: false,
-                error: ErrorCodes.AUTH_EXPIRED,
-                message: "Your session has expired. Please log in again."
+                error: isExpired ? ErrorCodes.AUTH_EXPIRED : ErrorCodes.AUTH_INVALID,
+                message: isExpired
+                    ? "Your session has expired. Please log in again."
+                    : "Invalid authentication token."
             });
         }
 

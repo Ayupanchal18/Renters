@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   input: {
     height: 48,
     borderWidth: 1.5,
-    borderRadius: tokenRadius.md + 4, // 12px
+    borderRadius: tokenRadius.lg,
     paddingHorizontal: 14,
     fontSize: 16,
   },

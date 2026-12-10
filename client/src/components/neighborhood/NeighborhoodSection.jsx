@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { Sparkles, Map, AlertTriangle, RefreshCw, ChevronDown, ChevronUp } from "lucide-react";
+import { MapPinned, Map, AlertTriangle, RefreshCw, ChevronDown, ChevronUp } from "lucide-react";
 import { ScoreGauge } from "./ScoreGauge";
 import { AmenitiesList } from "./AmenitiesList";
 import { NeighborhoodMap } from "./NeighborhoodMap";
@@ -155,7 +155,7 @@ export default function NeighborhoodSection({ propertyId, property }) {
             >
                 <div className="space-y-0.5">
                     <h2 className="text-xs sm:text-sm font-extrabold text-foreground flex items-center gap-2">
-                        <Sparkles className="w-4.5 h-4.5 text-primary" />
+                        <MapPinned className="w-4.5 h-4.5 text-primary" />
                         Explore Neighborhood
                     </h2>
                     <p className="text-[10px] text-muted-foreground font-medium">

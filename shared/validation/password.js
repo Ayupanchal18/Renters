@@ -173,7 +173,7 @@ function calculatePasswordScore(password, requirements) {
         /[A-Z]/.test(password),
         /\d/.test(password),
         /[!@#$%^&*(),.?":{}|<>]/.test(password),
-        /[[\]\\\/~`_+=\-]/.test(password)
+        /[[\]\\/~`_+=-]/.test(password)
     ].filter(Boolean).length;
 
     if (charTypes >= 4) score += 5;
@@ -340,7 +340,7 @@ function generateSuggestions(password, requirements, score) {
         suggestions.push('Consider using a longer password (12+ characters)');
     }
 
-    if (!requirements.hasSpecialChar || !/[[\]\\\/~`_+=\-]/.test(password)) {
+    if (!requirements.hasSpecialChar || !/[[\]\\/~`_+=-]/.test(password)) {
         suggestions.push('Add more variety of special characters');
     }
 
@@ -370,7 +370,7 @@ function generateSuggestions(password, requirements, score) {
  * @param {Array} passwordHistory - Array of previous password hashes
  * @returns {Promise<boolean>} True if password was used recently
  */
-export async function checkPasswordHistory(password, passwordHistory = []) {
+export async function checkPasswordHistory() {
     return false;
 }
 

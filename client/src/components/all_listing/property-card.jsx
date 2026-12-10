@@ -323,7 +323,7 @@ export function PropertyCard({
                             {/* Stats row */}
                             <div className="flex items-center gap-3 text-xs text-muted-foreground mb-2.5 select-none">
                                 <div className="flex items-center gap-1.5">
-                                    <Bed className="w-4 h-4 text-primary/70 flex-shrink-0" />
+                                    <BedDouble className="w-4 h-4 text-primary/70 flex-shrink-0" />
                                     <span className="font-medium text-foreground">{property.bedrooms}</span>
                                     <span>{property.bedrooms === 1 ? 'Bed' : 'Beds'}</span>
                                 </div>
@@ -335,7 +335,7 @@ export function PropertyCard({
                                 </div>
                                 <div className="w-px h-3.5 bg-border flex-shrink-0" />
                                 <div className="flex items-center gap-1.5 min-w-0">
-                                    <Home className="w-4 h-4 text-primary/70 flex-shrink-0" />
+                                    <DoorOpen className="w-4 h-4 text-primary/70 flex-shrink-0" />
                                     <span className="font-medium text-foreground truncate max-w-[140px]">
                                         {capitalizeFirst(property.roomType || property.propertyType)}
                                     </span>

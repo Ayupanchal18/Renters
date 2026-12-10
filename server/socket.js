@@ -19,12 +19,27 @@ let ioInstance = null;
  */
 const verifyToken = (token) => {
     try {
-        const secret = process.env.JWT_SECRET || 'fallback-secret';
+        const secret = process.env.JWT_SECRET;
+        if (!secret) {
+            throw new Error("JWT_SECRET environment variable is not configured");
+        }
         return jwt.verify(token, secret);
     } catch (error) {
         console.error('Socket JWT verification error:', error.message);
         return null;
     }
+};
+
+const getSocketCorsOrigins = () => {
+    const envOrigins = process.env.CORS_ORIGINS
+        ? process.env.CORS_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
+        : [];
+    const defaults = process.env.NODE_ENV === 'production'
+        ? []
+        : ['http://localhost:8080', 'http://localhost:5173', 'http://localhost:3000'];
+    const clientUrl = process.env.CLIENT_URL ? [process.env.CLIENT_URL] : [];
+    const allowed = Array.from(new Set([...envOrigins, ...clientUrl, ...defaults]));
+    return allowed.length > 0 ? allowed : false;
 };
 
 /**
@@ -34,7 +49,11 @@ const verifyToken = (token) => {
  */
 export function setupSocket(httpServer) {
     const io = new SocketIOServer(httpServer, {
-        cors: { origin: "*", methods: ["GET", "POST"] },
+        cors: {
+            origin: getSocketCorsOrigins(),
+            methods: ["GET", "POST"],
+            credentials: true,
+        },
     });
 
     // Store io instance for external access
@@ -46,13 +65,13 @@ export function setupSocket(httpServer) {
             // Extract token from handshake auth
             const token = socket.handshake.auth.token;
 
-            // For development mode, allow userId fallback
-            if (!token && process.env.NODE_ENV === 'development') {
+            // Explicit opt-in dev auth fallback only
+            if (!token && process.env.NODE_ENV === 'development' && process.env.ALLOW_DEV_AUTH === 'true') {
                 const userId = socket.handshake.auth.userId;
                 if (userId) {
                     await connectDB();
                     const user = await User.findById(userId).lean();
-                    if (user) {
+                    if (user && !user.isBlocked && !user.isDeleted) {
                         socket.userId = user._id.toString();
                         socket.user = user;
                         socket.join(`user:${socket.userId}`);
@@ -111,11 +130,24 @@ export function setupSocket(httpServer) {
     io.on("connection", (socket) => {
         console.log(`User ${socket.userId} connected via Socket.IO`);
 
-        // Join conversation room
-        socket.on("join_conversation", (conversationId) => {
-            if (conversationId) {
+        // Join conversation room only if the authenticated user is a participant
+        socket.on("join_conversation", async (conversationId) => {
+            if (!conversationId) return;
+            try {
+                const isMember = await Conversation.exists({
+                    _id: conversationId,
+                    participants: socket.userId,
+                });
+                if (!isMember) {
+                    socket.emit("error", {
+                        code: "FORBIDDEN",
+                        message: "Not authorized to join this conversation",
+                    });
+                    return;
+                }
                 socket.join(`conv:${conversationId}`);
-                console.log(`User ${socket.userId} joined conversation ${conversationId}`);
+            } catch (error) {
+                console.error("Failed to join conversation:", error.message);
             }
         });
 

@@ -20,7 +20,7 @@ export default function VerifiedBadge({ size = 16 }: VerifiedBadgeProps) {
 
   return (
     <Pressable onPress={handlePress} style={styles.container}>
-      <BadgeCheck size={size} color="#3b82f6" fill="#3b82f6" style={styles.badge} />
+      <BadgeCheck size={size} color={colors.primary} fill={colors.primary} style={styles.badge} />
     </Pressable>
   );
 }

@@ -2,7 +2,11 @@ import mongoose from "mongoose";
 import { Category } from "../server/models/Category.js";
 import { Amenity } from "../server/models/Amenity.js";
 
-const mongoUri = process.env.MONGODB_URI || "mongodb+srv://ayupanchal00_db_user:ONbRmnaxW2jWfHPG@venturevault.cnnhrcb.mongodb.net/";
+const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
+if (!mongoUri) {
+    console.error("Missing MONGODB_URI or MONGO_URI environment variable.");
+    process.exit(1);
+}
 
 const defaultCategories = [
     { name: "Room", slug: "room", description: "Single or shared rooms for rent", order: 1, icon: "bed" },

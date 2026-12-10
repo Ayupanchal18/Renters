@@ -97,13 +97,8 @@ router.post("/profile-photo", authenticateToken, upload.single('image'), async (
  * POST /api/upload
  * Upload a single file to Cloudinary
  */
-router.post("/", upload.single('file'), async (req, res) => {
+router.post("/", authenticateToken, upload.single('file'), async (req, res) => {
     try {
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({ error: "Unauthorized" });
-        }
-
         if (!req.file) {
             return res.status(400).json({ error: "No file provided" });
         }
@@ -150,13 +145,8 @@ router.post("/", upload.single('file'), async (req, res) => {
  * DELETE /api/upload
  * Delete a file from Cloudinary
  */
-router.delete("/", async (req, res) => {
+router.delete("/", authenticateToken, async (req, res) => {
     try {
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({ error: "Unauthorized" });
-        }
-
         const { publicId, resourceType = 'image' } = req.body;
         if (!publicId) {
             return res.status(400).json({ error: "Missing publicId" });

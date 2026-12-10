@@ -38,56 +38,30 @@ router.get("/kpis", requireAdmin, async (req, res) => {
             Transaction.find({ status: 'completed', createdAt: { $gte: sixtyDaysAgo, $lt: thirtyDaysAgo } }).lean()
         ]);
 
-        // If no transactions exist, backfill with simulated numbers for presentation
-        const isDbEmpty = recentTxns.length === 0 && pastTxns.length === 0;
-
-        let totalRevenue30d = 0;
-        let pastRevenue30d = 0;
-        let txnCount30d = 0;
-        let pastTxnCount30d = 0;
-        let totalRefunds = 0;
-        let pastRefunds = 0;
-        
-        if (isDbEmpty) {
-            totalRevenue30d = 285400;
-            pastRevenue30d = 248000;
-            txnCount30d = 184;
-            pastTxnCount30d = 160;
-            totalRefunds = 4;
-            pastRefunds = 5;
-        } else {
-            totalRevenue30d = recentTxns.filter(t => t.type !== 'refund').reduce((acc, curr) => acc + curr.amount, 0);
-            pastRevenue30d = pastTxns.filter(t => t.type !== 'refund').reduce((acc, curr) => acc + curr.amount, 0);
-            txnCount30d = recentTxns.length;
-            pastTxnCount30d = pastTxns.length;
-            totalRefunds = recentTxns.filter(t => t.type === 'refund').length;
-            pastRefunds = pastTxns.filter(t => t.type === 'refund').length;
-        }
+        const totalRevenue30d = recentTxns.filter(t => t.type !== 'refund').reduce((acc, curr) => acc + curr.amount, 0);
+        const pastRevenue30d = pastTxns.filter(t => t.type !== 'refund').reduce((acc, curr) => acc + curr.amount, 0);
+        const txnCount30d = recentTxns.length;
+        const pastTxnCount30d = pastTxns.length;
+        const totalRefunds = recentTxns.filter(t => t.type === 'refund').length;
+        const pastRefunds = pastTxns.filter(t => t.type === 'refund').length;
 
         const mrr = totalRevenue30d;
         const arr = mrr * 12;
-        const mrrDelta = pastRevenue30d ? (((mrr - pastRevenue30d) / pastRevenue30d) * 100).toFixed(1) : '+15.0';
+        const mrrDelta = pastRevenue30d ? (((mrr - pastRevenue30d) / pastRevenue30d) * 100).toFixed(1) : '0.0';
         const arrDelta = mrrDelta;
 
         const avgTxnValue = txnCount30d ? Math.round(totalRevenue30d / txnCount30d) : 0;
         const pastAvgTxnValue = pastTxnCount30d ? Math.round(pastRevenue30d / pastTxnCount30d) : 0;
-        const avgTxnDelta = pastAvgTxnValue ? (((avgTxnValue - pastAvgTxnValue) / pastAvgTxnValue) * 100).toFixed(1) : '+5.0';
+        const avgTxnDelta = pastAvgTxnValue ? (((avgTxnValue - pastAvgTxnValue) / pastAvgTxnValue) * 100).toFixed(1) : '0.0';
 
         const refundRate = txnCount30d ? ((totalRefunds / txnCount30d) * 100).toFixed(1) : '0.0';
         const pastRefundRate = pastTxnCount30d ? ((pastRefunds / pastTxnCount30d) * 100).toFixed(1) : '0.0';
         const refundDelta = (parseFloat(refundRate) - parseFloat(pastRefundRate)).toFixed(1);
 
         // Active paid users (distinct customer counts)
-        let activePaidUsers = 0;
-        let pastActivePaidUsers = 0;
-        if (isDbEmpty) {
-            activePaidUsers = 142;
-            pastActivePaidUsers = 120;
-        } else {
-            activePaidUsers = new Set(recentTxns.map(t => t.userId?.toString())).size;
-            pastActivePaidUsers = new Set(pastTxns.map(t => t.userId?.toString())).size;
-        }
-        const paidUsersDelta = pastActivePaidUsers ? (((activePaidUsers - pastActivePaidUsers) / pastActivePaidUsers) * 100).toFixed(1) : '+18.0';
+        const activePaidUsers = new Set(recentTxns.map(t => t.userId?.toString()).filter(Boolean)).size;
+        const pastActivePaidUsers = new Set(pastTxns.map(t => t.userId?.toString()).filter(Boolean)).size;
+        const paidUsersDelta = pastActivePaidUsers ? (((activePaidUsers - pastActivePaidUsers) / pastActivePaidUsers) * 100).toFixed(1) : '0.0';
 
         // 7-day sparklines (last 7 days daily revenue)
         const sparklineData = [];
@@ -96,15 +70,10 @@ router.get("/kpis", requireAdmin, async (req, res) => {
             dStart.setHours(0, 0, 0, 0);
             const dEnd = new Date(dStart.getTime() + 24 * 60 * 60 * 1000);
 
-            if (isDbEmpty) {
-                // Return static mock sparkline values
-                sparklineData.push(Math.round(8000 + Math.random() * 6000));
-            } else {
-                const daySum = recentTxns
-                    .filter(t => t.createdAt >= dStart && t.createdAt < dEnd && t.type !== 'refund')
-                    .reduce((acc, curr) => acc + curr.amount, 0);
-                sparklineData.push(daySum);
-            }
+            const daySum = recentTxns
+                .filter(t => t.createdAt >= dStart && t.createdAt < dEnd && t.type !== 'refund')
+                .reduce((acc, curr) => acc + curr.amount, 0);
+            sparklineData.push(daySum);
         }
 
         res.json({

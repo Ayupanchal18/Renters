@@ -15,63 +15,14 @@ import { Notification } from "../models/Notification.js";
 import messageService from "../src/services/messageService.js";
 import messageNotificationService from "../src/services/messageNotificationService.js";
 import { getIO } from "../socket.js";
+import {
+    slugify,
+    makeUniqueSlug,
+    makeListingNumber,
+    addUrlPathToProperty,
+} from "../src/utils/propertyHelpers.js";
 
 const router = Router();
-
-function slugify(text) {
-    return String(text || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)+/g, "");
-}
-
-function randomSuffix(len = 4) {
-    return Math.random().toString(36).substring(2, 2 + len).toUpperCase();
-}
-
-async function makeUniqueSlug(base) {
-    let s = base;
-    let tries = 0;
-    while (tries < 6) {
-        const exists = await Property.findOne({ slug: s }).lean();
-        if (!exists) return s;
-        s = `${base}-${randomSuffix(3)}`;
-        tries++;
-    }
-    return `${base}-${mongoose.Types.ObjectId().toString().slice(-6)}`;
-}
-
-function makeListingNumber() {
-    const dt = new Date();
-    const pad = (n) => String(n).padStart(2, "0");
-    const stamp = `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}${pad(dt.getHours())}${pad(dt.getMinutes())}${pad(dt.getSeconds())}`;
-    return `LIST-${stamp}-${randomSuffix(4)}`;
-}
-
-/**
- * Generate property URL path based on listing type
- * @param {Object} property - Property object with listingType and slug
- * @returns {string} URL path in format /rent/{slug} or /buy/{slug}
- */
-function generatePropertyUrlPath(property) {
-    if (!property || !property.slug) return null;
-
-    const listingType = property.listingType || LISTING_TYPES.RENT;
-    return `/${listingType}/${property.slug}`;
-}
-
-/**
- * Add URL path to property object
- * @param {Object} property - Property object
- * @returns {Object} Property with urlPath added
- */
-function addUrlPathToProperty(property) {
-    if (!property) return property;
-    return {
-        ...property,
-        urlPath: generatePropertyUrlPath(property)
-    };
-}
 
 /* 
 // Redundant routes moved to rentProperties.js and buyProperties.js
@@ -86,16 +37,12 @@ router.post("/buy", ...);
 */
 
 // Create property (backward compatible - defaults to rent)
-router.post("/", propertyUpload.fields([
+router.post("/", authenticateToken, propertyUpload.fields([
     { name: "photos", maxCount: 15 },
     { name: "panoramaImages", maxCount: 10 }
 ]), async (req, res) => {
     try {
-        const userId = req.headers["x-user-id"];
-        if (!userId) return res.status(401).json({ error: "Unauthorized - provide x-user-id header (dev)" });
-
-        const user = await User.findById(userId).lean();
-        if (!user) return res.status(401).json({ error: "Invalid user id in x-user-id header" });
+        const user = req.user;
 
         const body = req.body || {};
 

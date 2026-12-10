@@ -1,9 +1,31 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Clarity from "@microsoft/react-native-clarity";
 
-const GA_MEASUREMENT_ID = "G-R3HC6H1EVW";
-const CLARITY_PROJECT_ID = "y8kxrxakco";
+const GA_MEASUREMENT_ID = process.env.EXPO_PUBLIC_GA_MEASUREMENT_ID || "";
+const GA_API_SECRET = process.env.EXPO_PUBLIC_GA_API_SECRET || "";
+const CLARITY_PROJECT_ID = process.env.EXPO_PUBLIC_CLARITY_PROJECT_ID || "";
+const ANALYTICS_CLIENT_ID_KEY = "renters_analytics_client_id";
 
 let isInitialized = false;
+let cachedClientId: string | null = null;
+
+async function getAnalyticsClientId(): Promise<string> {
+  if (cachedClientId) return cachedClientId;
+  try {
+    const stored = await AsyncStorage.getItem(ANALYTICS_CLIENT_ID_KEY);
+    if (stored) {
+      cachedClientId = stored;
+      return stored;
+    }
+    const generated = `${Date.now()}.${Math.random().toString(36).slice(2, 11)}`;
+    await AsyncStorage.setItem(ANALYTICS_CLIENT_ID_KEY, generated);
+    cachedClientId = generated;
+    return generated;
+  } catch {
+    cachedClientId = `${Date.now()}.${Math.random().toString(36).slice(2, 11)}`;
+    return cachedClientId;
+  }
+}
 
 /**
  * Initialize Mobile Analytics (Google Analytics 4 & Microsoft Clarity)
@@ -25,42 +47,43 @@ export function initMobileAnalytics() {
 /**
  * Track Mobile Screen Views across React Navigation transitions
  */
-export function trackMobileScreenView(screenName: string) {
+export async function trackMobileScreenView(screenName: string) {
   if (!screenName) return;
 
-  // 1. Send Screen View Event to GA4 Measurement Protocol
-  try {
-    const payload = {
-      client_id: "mobile_app_user",
-      events: [
-        {
-          name: "screen_view",
-          params: {
-            app_name: "Renters Mobile",
-            screen_name: screenName,
+  if (GA_MEASUREMENT_ID && GA_API_SECRET) {
+    try {
+      const clientId = await getAnalyticsClientId();
+      const payload = {
+        client_id: clientId,
+        events: [
+          {
+            name: "screen_view",
+            params: {
+              app_name: "Renters Mobile",
+              screen_name: screenName,
+            },
           },
-        },
-      ],
-    };
+        ],
+      };
 
-    fetch(
-      `https://www.google-analytics.com/mp/collect?measurement_id=${GA_MEASUREMENT_ID}&api_secret=mobile_app`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      }
-    ).catch(() => {});
-  } catch {
-    // Ignore network errors silently
+      await fetch(
+        `https://www.google-analytics.com/mp/collect?measurement_id=${encodeURIComponent(GA_MEASUREMENT_ID)}&api_secret=${encodeURIComponent(GA_API_SECRET)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        }
+      );
+    } catch (err) {
+      console.warn("[Mobile Analytics] GA4 screen view tracking failed:", err);
+    }
   }
 
-  // 2. Track Screen Name on Microsoft Clarity
   try {
     if (CLARITY_PROJECT_ID) {
       Clarity.setCurrentScreenName(screenName);
     }
   } catch {
-    // Ignore if native clarity module is initializing
+    // Ignore if native clarity module is still initializing
   }
 }

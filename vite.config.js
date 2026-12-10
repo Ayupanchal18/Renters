@@ -1,5 +1,4 @@
 import { defineConfig } from "vite";
-// Forced restart at 2026-05-02T14:55:00Z
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -64,9 +63,6 @@ export default defineConfig({
     host: true,
     port: 8080,
     hmr: true,
-    watch: {
-      usePolling: true,
-    },
     // Disable browser caching to prevent stale module issues
     headers: {
       'Cache-Control': 'no-store',
@@ -79,14 +75,6 @@ export default defineConfig({
       include: /\.(js|jsx|ts|tsx)$/,
     }),
     expressPlugin(),
-    {
-      name: 'force-full-reload',
-      handleHotUpdate({ file, server }) {
-        if (file.includes('/pages/') || file.includes('/hooks/') || file.includes('/components/')) {
-          server.ws.send({ type: 'full-reload' });
-        }
-      }
-    }
   ],
 
   resolve: {

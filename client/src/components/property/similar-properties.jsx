@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Sparkles, MapPin, Tag } from "lucide-react";
+import { ChevronLeft, ChevronRight, Building2, MapPin, Tag } from "lucide-react";
 import { PropertyCard } from "../all_listing/property-card";
 import propertyService from "../../api/propertyService";
 import { Badge } from "../ui/badge";
@@ -103,7 +103,7 @@ export default function SimilarProperties({ currentProperty, listingType = "rent
                 <div>
                     <div className="flex items-center gap-2 mb-1">
                         <span className="p-1.5 rounded-lg bg-primary/10 text-primary">
-                            <Sparkles className="w-4 h-4" />
+                            <Building2 className="w-4 h-4" />
                         </span>
                         <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
                             Similar Properties

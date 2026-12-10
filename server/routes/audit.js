@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { connectDB } from "../src/config/db.js";
+import { authenticateToken } from "../src/middleware/security.js";
 import {
     getUserAuditTrail,
     getSecurityStatistics,
@@ -48,18 +49,11 @@ const requireAdmin = (req, res, next) => {
 };
 
 // Get user's own audit trail
-router.get("/my-logs", async (req, res) => {
+router.get("/my-logs", authenticateToken, async (req, res) => {
     try {
         await connectDB();
 
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({
-                success: false,
-                error: "Unauthorized",
-                message: "Authentication required"
-            });
-        }
+        const userId = req.user._id.toString();
 
         const query = auditQuerySchema.parse(req.query);
 
@@ -102,18 +96,11 @@ router.get("/my-logs", async (req, res) => {
 });
 
 // Get user's security activity summary
-router.get("/my-security-summary", async (req, res) => {
+router.get("/my-security-summary", authenticateToken, async (req, res) => {
     try {
         await connectDB();
 
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({
-                success: false,
-                error: "Unauthorized",
-                message: "Authentication required"
-            });
-        }
+        const userId = req.user._id.toString();
 
         // Get recent activity (last 30 days)
         const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
@@ -167,18 +154,11 @@ router.get("/my-security-summary", async (req, res) => {
 });
 
 // Check for suspicious activity (user can check their own account)
-router.get("/check-suspicious-activity", async (req, res) => {
+router.get("/check-suspicious-activity", authenticateToken, async (req, res) => {
     try {
         await connectDB();
 
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({
-                success: false,
-                error: "Unauthorized",
-                message: "Authentication required"
-            });
-        }
+        const userId = req.user._id.toString();
 
         const query = suspiciousActivitySchema.parse(req.query);
 

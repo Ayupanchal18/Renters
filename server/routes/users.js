@@ -335,14 +335,11 @@ router.post("/change-password",
     });
 
 // Update phone number with OTP verification
-router.post("/update-phone", async (req, res) => {
+router.post("/update-phone", authenticateToken, async (req, res) => {
     try {
         await connectDB();
 
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({ error: "Unauthorized (provide x-user-id header for dev)" });
-        }
+        const userId = req.user._id.toString();
 
         const { currentPassword, newPhone, otp } = updatePhoneSchema.parse(req.body);
 
@@ -409,14 +406,11 @@ router.post("/update-phone", async (req, res) => {
 });
 
 // Delete account
-router.delete("/delete-account", async (req, res) => {
+router.delete("/delete-account", authenticateToken, async (req, res) => {
     try {
         await connectDB();
 
-        const userId = req.headers["x-user-id"];
-        if (!userId) {
-            return res.status(401).json({ error: "Unauthorized (provide x-user-id header for dev)" });
-        }
+        const userId = req.user._id.toString();
 
         const { password, confirmation } = deleteAccountSchema.parse(req.body);
 

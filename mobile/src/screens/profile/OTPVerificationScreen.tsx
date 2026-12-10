@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, TextInput, Alert, ActivityIndicator } from "rea
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
 import AppScreen from "../../components/layout/AppScreen";
 import AppButton from "../../components/ui/AppButton";
-import { colors } from "../../theme/tokens";
+import { useTheme } from "../../theme/useTheme";
 import { getAccessToken } from "../../features/auth/services/tokenStorage";
 import { env } from "../../config/env";
 import { RootStackParamList } from "../../navigation/types";
@@ -12,6 +12,8 @@ import { useAuth } from "../../features/auth/AuthContext";
 type OTPRouteProp = RouteProp<RootStackParamList, "OTPVerification">;
 
 export default function OTPVerificationScreen() {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const route = useRoute<OTPRouteProp>();
   const navigation = useNavigation();
   const { fetchCurrentUser } = useAuth() as any; // We might need to refresh user or just rely on global sync
@@ -137,48 +139,50 @@ export default function OTPVerificationScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    padding: 16,
-    paddingTop: 8,
-  },
-  infoText: {
-    fontSize: 15,
-    color: colors.textSecondary,
-    lineHeight: 22,
-    marginBottom: 24,
-  },
-  contactText: {
-    fontWeight: "600",
-    color: colors.textPrimary,
-  },
-  inputWrap: {
-    marginBottom: 32,
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: colors.textPrimary,
-    marginBottom: 8,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    fontSize: 24,
-    fontWeight: "700",
-    letterSpacing: 4,
-    textAlign: "center",
-    color: colors.textPrimary,
-    backgroundColor: "#fff",
-  },
-  btnWrap: {
-    gap: 16,
-  },
-  resendBtn: {
-    borderWidth: 0,
-    backgroundColor: "#f1f5f9",
-  }
-});
+const getStyles = (colors: ReturnType<typeof useTheme>["colors"]) =>
+  StyleSheet.create({
+    container: {
+      padding: 16,
+      paddingTop: 8,
+    },
+    infoText: {
+      fontSize: 15,
+      color: colors.textSecondary,
+      lineHeight: 22,
+      marginBottom: 24,
+    },
+    contactText: {
+      fontWeight: "600",
+      color: colors.textPrimary,
+    },
+    inputWrap: {
+      marginBottom: 32,
+    },
+    label: {
+      fontSize: 14,
+      fontWeight: "600",
+      color: colors.textPrimary,
+      marginBottom: 8,
+    },
+    input: {
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 8,
+      paddingHorizontal: 16,
+      paddingVertical: 16,
+      fontSize: 24,
+      fontWeight: "700",
+      letterSpacing: 4,
+      textAlign: "center",
+      color: colors.textPrimary,
+      backgroundColor: colors.surface,
+    },
+    btnWrap: {
+      gap: 16,
+    },
+    resendBtn: {
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+    },
+  });

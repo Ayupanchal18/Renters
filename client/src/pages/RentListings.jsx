@@ -11,7 +11,7 @@ import SEOHead from "../components/seo/SEOHead";
 import propertyService from "../api/propertyService";
 import wishlistService from "../api/wishlistService";
 import { isAuthenticated } from "../utils/auth";
-import { SlidersHorizontal, X, Sparkles, Home, Key, Map as MapIcon } from "lucide-react";
+import { SlidersHorizontal, X, Check, Home, KeyRound, Map as MapIcon } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../components/ui/dialog";
 import PropertyMap from "../components/all_listing/PropertyMap";
 
@@ -412,7 +412,7 @@ export default function RentListings() {
             <SEOHead
                 title={seoTitle}
                 description={seoDescription}
-                url={typeof window !== 'undefined' ? `${window.location.origin}/rent-listings` : 'https://renters.com/rent-listings'}
+                url={typeof window !== 'undefined' ? `${window.location.origin}/rent-properties` : 'https://renters.com/rent-properties'}
                 type="website"
             />
             <Navbar />
@@ -423,7 +423,7 @@ export default function RentListings() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
                     <div className="flex items-center gap-3 mb-4 sm:mb-6">
                         <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-primary/10 items-center justify-center">
-                            <Key className="w-6 h-6 text-primary" />
+                            <KeyRound className="w-6 h-6 text-primary" />
                         </div>
                         <div>
                             <h1 className="text-lg sm:text-2xl font-bold text-foreground">
@@ -491,7 +491,7 @@ export default function RentListings() {
                                         onClick={() => setMobileFiltersOpen(false)}
                                         className="w-full py-3 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
                                     >
-                                        <Sparkles className="w-4 h-4" />
+                                        <Check className="w-4 h-4" />
                                         Show {properties.length} Results
                                     </button>
                                 </div>

@@ -24,7 +24,6 @@ import {
   ChevronDown,
   Crosshair,
   Map as MapIcon,
-  Filter,
 } from "lucide-react-native";
 import { fetchRentListings, fetchBuyListings } from "../../features/properties/services/propertyService";
 import PropertyCard from "../../components/ui/PropertyCard";
@@ -311,7 +310,7 @@ export default function ListingsScreen() {
                     style={styles.filterBtn}
                     onPress={() => setFilterVisible(true)}
                   >
-                    <Filter size={18} color={colors.textSecondary} />
+                    <SlidersHorizontal size={18} color={colors.textSecondary} />
                   </Pressable>
 
                   <View style={styles.countIndicator}>
