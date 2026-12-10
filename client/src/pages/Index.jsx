@@ -5,10 +5,10 @@ import { Badge } from "../components/ui/badge";
 import { BackToTop } from "../components/ui/back-to-top";
 import { MainContent } from "../components/ui/main-content";
 import { PropertyCard } from "../components/all_listing/property-card";
-import { 
-    MapPin, Search, Star, ArrowRight, Mail, CheckCircle2, 
-    Zap, Shield, Clock, Users, Sparkles, Heart, ChevronDown, 
-    Building2, TrendingUp, Home as HomeIcon, Key, Compass, Phone, 
+import {
+    MapPin, Search, Star, ArrowRight, Mail, CheckCircle2,
+    Zap, Shield, Clock, Users, Sparkles, Heart, ChevronDown,
+    Building2, TrendingUp, Home as HomeIcon, Key, Compass, Phone,
     MessageCircle, ArrowUpRight, Play, Quote
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
@@ -23,18 +23,18 @@ import { useDispatch } from 'react-redux';
 import wishlistService from '../api/wishlistService';
 import propertyService from '../api/propertyService';
 import { isAuthenticated } from '../utils/auth';
-import { 
+import {
     HOMEPAGE_PROPERTY_TYPE_OPTIONS,
     filterPropertiesByType,
 } from '../utils/propertyTypeStandardization';
-import { 
-    getCurrentLocation, 
+import {
+    getCurrentLocation,
     getLocationSuggestions,
     fetchLocationSuggestions,
 } from '../utils/locationStandardization';
-import { 
-    validateSearchParameters, 
-    convertToApiPayload 
+import {
+    validateSearchParameters,
+    convertToApiPayload
 } from '../utils/searchParameterStandardization';
 import { LISTING_TYPES, LISTING_TYPE_LABELS } from '@shared/propertyTypes';
 
@@ -102,7 +102,7 @@ export default function Home() {
             keywords: searchQuery.trim()
         };
         const validation = validateSearchParameters(searchParams);
-        
+
         if (!validation.isValid) {
             setErrors({
                 location: validation.errors.location || "",
@@ -116,10 +116,10 @@ export default function Home() {
             return;
         }
         const searchPayload = convertToApiPayload(validation.normalized);
-        
+
         // Navigate to appropriate listing page based on listingType context
-        const targetRoute = listingTypeContext === LISTING_TYPES.BUY 
-            ? "/buy-properties" 
+        const targetRoute = listingTypeContext === LISTING_TYPES.BUY
+            ? "/buy-properties"
             : "/rent-properties";
         navigate(targetRoute, { state: { searchData: searchPayload } });
     };
@@ -132,8 +132,8 @@ export default function Home() {
 
     // Navigate directly to listing page based on type
     const handleBrowseListings = (type) => {
-        const targetRoute = type === LISTING_TYPES.BUY 
-            ? "/buy-properties" 
+        const targetRoute = type === LISTING_TYPES.BUY
+            ? "/buy-properties"
             : "/rent-properties";
         navigate(targetRoute);
     };
@@ -260,13 +260,13 @@ export default function Home() {
             // Fetch properties based on listing type context (rent/buy)
             let response;
             const params = { limit: 12 };
-            
+
             if (listingTypeContext === LISTING_TYPES.BUY) {
                 response = await propertyService.getBuyProperties(params);
             } else {
                 response = await propertyService.getRentProperties(params);
             }
-            
+
             // API returns { success, data: { items, total, page, pageSize } }
             const data = response?.data?.data?.items || response?.data?.items || [];
             setProperties(data);
@@ -323,15 +323,15 @@ export default function Home() {
                 <section id="search_box" className="relative overflow-hidden">
                     {/* Background Image with Overlay */}
                     <div className="absolute inset-0 z-0">
-                        <img 
-                            src={heroBg} 
-                            alt="Modern living room" 
+                        <img
+                            src={heroBg}
+                            alt="Modern living room"
                             className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-background/60 backdrop-blur-[1px]" />
                         <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background" />
                     </div>
-                    
+
                     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-8 sm:pb-12 z-10">
                         <div className="text-center max-w-4xl mx-auto mb-4 sm:mb-6">
                             {/* Trust Badge */}
@@ -339,16 +339,16 @@ export default function Home() {
                                 <Sparkles className="w-3.5 h-3.5 text-primary" />
                                 <span className="text-xs font-medium text-primary">Trusted by 100,000+ renters</span>
                             </div>
-                            
+
                             <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 sm:mb-6 leading-tight tracking-tight drop-shadow-sm">
                                 Find Your Perfect
                                 <span className="block mt-1 text-primary">
                                     Place to Call Home
                                 </span>
                             </h1>
-                            
+
                             <p className="text-sm sm:text-base text-muted-foreground font-medium max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-10 lg:text-lg">
-                                Discover thousands of verified rooms, apartments, and shared spaces. 
+                                Discover thousands of verified rooms, apartments, and shared spaces.
                                 Your next home is just a search away.
                             </p>
 
@@ -387,7 +387,7 @@ export default function Home() {
                                         Buy
                                     </button>
                                 </div>
-                                
+
                                 {/* Main Search Row */}
                                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                                     {/* Location */}
@@ -541,8 +541,8 @@ export default function Home() {
                                     Hand-picked properties {listingTypeContext === LISTING_TYPES.BUY ? 'for sale' : 'for rent'}
                                 </p>
                             </div>
-                            <Button 
-                                variant="outline" 
+                            <Button
+                                variant="outline"
                                 className="border-primary text-primary hover:bg-primary hover:text-primary-foreground group"
                                 onClick={() => handleBrowseListings(listingTypeContext)}
                             >
@@ -555,11 +555,10 @@ export default function Home() {
                         <div className="flex flex-wrap gap-2 mb-8">
                             <button
                                 onClick={() => setSelectedPropertyType('all')}
-                                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                                    selectedPropertyType === 'all'
-                                        ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/25'
-                                        : 'bg-card text-muted-foreground hover:bg-muted border border-border'
-                                }`}
+                                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${selectedPropertyType === 'all'
+                                    ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/25'
+                                    : 'bg-card text-muted-foreground hover:bg-muted border border-border'
+                                    }`}
                             >
                                 All {listingTypeContext === LISTING_TYPES.BUY ? 'For Sale' : 'For Rent'}
                             </button>
@@ -567,11 +566,10 @@ export default function Home() {
                                 <button
                                     key={`filter-${option.value}-${idx}`}
                                     onClick={() => setSelectedPropertyType(option.value)}
-                                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                                        selectedPropertyType === option.value
-                                            ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/25'
-                                            : 'bg-card text-muted-foreground hover:bg-muted border border-border'
-                                    }`}
+                                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${selectedPropertyType === option.value
+                                        ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/25'
+                                        : 'bg-card text-muted-foreground hover:bg-muted border border-border'
+                                        }`}
                                 >
                                     {option.label}
                                 </button>
@@ -601,10 +599,10 @@ export default function Home() {
                                     </div>
                                 ))
                             ) : (() => {
-                                const filteredProperties = selectedPropertyType === 'all' 
-                                    ? properties 
+                                const filteredProperties = selectedPropertyType === 'all'
+                                    ? properties
                                     : filterPropertiesByType(properties, selectedPropertyType, 'homepage');
-                                
+
                                 return filteredProperties.length > 0 ? (
                                     filteredProperties.slice(0, 6).map((property, index) => (
                                         <PropertyCard
@@ -630,13 +628,13 @@ export default function Home() {
                                     <div className="col-span-full text-center py-16">
                                         <Building2 className="w-16 h-16 text-muted-foreground/50 mx-auto mb-4" />
                                         <h3 className="text-lg font-semibold text-foreground mb-2">
-                                            {selectedPropertyType === 'all' 
-                                                ? `No ${listingTypeContext === LISTING_TYPES.BUY ? 'properties for sale' : 'rentals'} found` 
+                                            {selectedPropertyType === 'all'
+                                                ? `No ${listingTypeContext === LISTING_TYPES.BUY ? 'properties for sale' : 'rentals'} found`
                                                 : `No ${typeOptions.find(o => o.value === selectedPropertyType)?.label || selectedPropertyType} ${listingTypeContext === LISTING_TYPES.BUY ? 'for sale' : 'for rent'} found`}
                                         </h3>
                                         <p className="text-muted-foreground mb-4">
-                                            {selectedPropertyType === 'all' 
-                                                ? 'Check back later for new listings.' 
+                                            {selectedPropertyType === 'all'
+                                                ? 'Check back later for new listings.'
                                                 : 'Try selecting a different property type.'}
                                         </p>
                                         {selectedPropertyType !== 'all' && (
@@ -699,17 +697,17 @@ export default function Home() {
                                     onClick={() => {
                                         setSearchLocation(city.name);
                                         // Navigate to appropriate listing page based on context
-                                        const targetRoute = listingTypeContext === LISTING_TYPES.BUY 
-                                            ? "/buy-properties" 
+                                        const targetRoute = listingTypeContext === LISTING_TYPES.BUY
+                                            ? "/buy-properties"
                                             : "/rent-properties";
-                                        navigate(targetRoute, { 
-                                            state: { 
-                                                searchData: { 
+                                        navigate(targetRoute, {
+                                            state: {
+                                                searchData: {
                                                     location: city.name,
                                                     city: city.name,
                                                     query: ""
-                                                } 
-                                            } 
+                                                }
+                                            }
                                         });
                                     }}
                                     className="group relative h-64 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
@@ -724,7 +722,7 @@ export default function Home() {
                                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                                    
+
                                     {/* Content */}
                                     <div className="absolute inset-0 flex flex-col justify-end p-6">
                                         <h3 className="text-2xl font-bold text-white mb-2">{city.name}</h3>
@@ -735,7 +733,7 @@ export default function Home() {
                                             </span>
                                         </div>
                                     </div>
-                                    
+
                                     {/* Hover Arrow */}
                                     <div className="absolute top-4 right-4 w-10 h-10 bg-white/20 backdrop-blur rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all transform translate-x-2 group-hover:translate-x-0">
                                         <ArrowUpRight className="w-5 h-5 text-white" />
@@ -761,15 +759,14 @@ export default function Home() {
                             {testimonials.map((testimonial, idx) => (
                                 <div
                                     key={idx}
-                                    className={`p-4 sm:p-5 rounded-xl border transition-all duration-500 ${
-                                        activeTestimonial === idx
-                                            ? 'bg-primary/5 border-primary/30 shadow-md scale-[1.01]'
-                                            : 'bg-card border-border hover:border-primary/20'
-                                    }`}
+                                    className={`p-4 sm:p-5 rounded-xl border transition-all duration-500 ${activeTestimonial === idx
+                                        ? 'bg-primary/5 border-primary/30 shadow-md scale-[1.01]'
+                                        : 'bg-card border-border hover:border-primary/20'
+                                        }`}
                                 >
                                     {/* Quote Icon */}
                                     <Quote className={`w-6 h-6 mb-2 ${activeTestimonial === idx ? 'text-primary' : 'text-muted-foreground/30'}`} />
-                                    
+
                                     {/* Rating */}
                                     <div className="flex gap-0.5 mb-2">
                                         {[...Array(testimonial.rating)].map((_, i) => (
@@ -805,9 +802,8 @@ export default function Home() {
                                 <button
                                     key={idx}
                                     onClick={() => setActiveTestimonial(idx)}
-                                    className={`w-1.5 h-1.5 rounded-full transition-all ${
-                                        activeTestimonial === idx ? 'w-6 bg-primary' : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-                                    }`}
+                                    className={`w-1.5 h-1.5 rounded-full transition-all ${activeTestimonial === idx ? 'w-6 bg-primary' : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                                        }`}
                                 />
                             ))}
                         </div>
@@ -818,7 +814,7 @@ export default function Home() {
                 <section className="py-10 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary via-primary to-primary/90 dark:from-primary/90 dark:via-primary/80 dark:to-primary/70 relative overflow-hidden">
                     {/* Background Pattern */}
                     <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyek0zNiAyNHYySDI0di0yaDEyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
-                    
+
                     <div className="max-w-6xl mx-auto relative">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-center">
                             {/* For Renters */}

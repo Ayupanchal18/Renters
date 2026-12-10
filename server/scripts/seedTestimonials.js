@@ -1,8 +1,7 @@
+import 'dotenv/config';
 import mongoose from 'mongoose';
 import { Testimonial } from '../models/Testimonial.js';
-
-// Use the same connection as the app
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://ayupanchal00_db_user:ONbRmnaxW2jWfHPG@venturevault.cnnhrcb.mongodb.net/';
+import { connectDB } from '../src/config/db.js';
 
 const testimonialsData = [
     {
@@ -40,7 +39,7 @@ const testimonialsData = [
 async function seedTestimonials() {
     try {
         console.log('Connecting to MongoDB...');
-        await mongoose.connect(MONGODB_URI, { dbName: 'yourdbname' });
+        await connectDB();
         console.log('Connected to MongoDB');
 
         // Clear existing testimonials

@@ -3,13 +3,10 @@
  * Run with: node server/scripts/seedLocations.js
  */
 
+import 'dotenv/config';
 import mongoose from 'mongoose';
-import dotenv from 'dotenv';
 import { Location } from '../models/Location.js';
-
-dotenv.config();
-
-const MONGO_URI = process.env.MONGO_URI || process.env.DATABASE_URL;
+import { connectDB } from '../src/config/db.js';
 
 const INDIAN_CITIES = [
     "Mumbai",
@@ -67,9 +64,7 @@ const INDIAN_CITIES = [
 async function seedLocations() {
     try {
         console.log('Connecting to MongoDB...');
-        await mongoose.connect(MONGO_URI, {
-            dbName: "yourdbname"  // Use the same database as the app
-        });
+        await connectDB();
         console.log('Connected to MongoDB');
 
         // Check existing cities

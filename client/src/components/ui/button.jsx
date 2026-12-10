@@ -15,22 +15,22 @@ const buttonVariants = cva(
             variant: {
                 // Primary: solid bg, white text, subtle gradient + glow on hover
                 default: "bg-primary text-primary-foreground shadow-md bg-gradient-to-b from-primary to-primary/90 hover:shadow-rt-glow",
-                
+
                 // Destructive: similar to primary but with error color
                 destructive:
                     "bg-destructive text-destructive-foreground shadow-md bg-gradient-to-b from-destructive to-destructive/90",
-                
+
                 // Outline: 1px border using neutral-300 in light mode and neutral-700 in dark mode (Req 3.5)
                 outline:
                     "border border-neutral-300 dark:border-neutral-700 bg-transparent text-foreground hover:bg-muted",
-                
+
                 // Secondary: solid bg, white text, subtle border, elevation on hover (Req 3.3)
                 secondary:
                     "bg-secondary text-secondary-foreground border border-secondary/20 shadow-sm",
-                
+
                 // Ghost: transparent bg, colored text, hover bg using primary at 8% opacity (Req 3.4)
                 ghost: "bg-transparent text-primary hover:bg-primary/8 active:bg-primary/12",
-                
+
                 // Link: text styling with underline (no scale effect needed)
                 link: "text-primary underline-offset-4 hover:underline [&]:active:scale-100",
             },

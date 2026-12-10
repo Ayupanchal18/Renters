@@ -3,13 +3,10 @@
  * Run with: node server/scripts/seedCategories.js
  */
 
+import 'dotenv/config';
 import mongoose from 'mongoose';
-import dotenv from 'dotenv';
 import { Category } from '../models/Category.js';
-
-dotenv.config();
-
-const MONGO_URI = process.env.MONGO_URI || process.env.DATABASE_URL;
+import { connectDB } from '../src/config/db.js';
 
 const CATEGORIES = [
     {
@@ -65,9 +62,7 @@ const CATEGORIES = [
 async function seedCategories() {
     try {
         console.log('Connecting to MongoDB...');
-        await mongoose.connect(MONGO_URI, {
-            dbName: "yourdbname"
-        });
+        await connectDB();
         console.log('Connected to MongoDB');
 
         // Check existing categories

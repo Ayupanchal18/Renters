@@ -52,7 +52,7 @@ export function HeroSection({ onSearch }) {
     const navigate = useNavigate();
     const location = useLocation();
     const [searchParams] = useSearchParams();
-    
+
     const {
         searchSuggestions,
         isSuggestionsLoading,
@@ -67,10 +67,10 @@ export function HeroSection({ onSearch }) {
     // Read URL params for pre-populating search fields
     const urlQuery = searchParams.get('q') || '';
     const urlLocation = searchParams.get('loc') || '';
-    
+
     // Also check for search data passed via navigation state (from homepage)
     const navSearchData = location.state?.searchData;
-    
+
     // Determine initial values: navigation state takes priority, then URL params
     const initialLocation = navSearchData?.location || navSearchData?.city || urlLocation || '';
     const initialQuery = navSearchData?.q || navSearchData?.query || urlQuery || '';

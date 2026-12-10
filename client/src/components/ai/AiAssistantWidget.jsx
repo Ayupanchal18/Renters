@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
-import { 
-    Sparkles, X, Send, Bot, User, RefreshCw, 
+import {
+    Sparkles, X, Send, Bot, User, RefreshCw,
     MapPin, ChevronRight, MoreVertical, Paperclip, CheckCheck,
     Building2, Briefcase, Folder, MessageSquareText, HelpCircle, ShieldCheck,
     Lock, LogIn, UserPlus
@@ -118,7 +118,7 @@ export default function AiAssistantWidget() {
             {/* Expanded Chatbot Drawer */}
             {isOpen && (
                 <div className="mb-3 w-[calc(100vw-24px)] xs:w-[380px] sm:w-[400px] h-[580px] max-h-[calc(100vh-100px)] bg-card text-card-foreground rounded-3xl shadow-2xl border border-border flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
-                    
+
                     {/* Brand Primary Header */}
                     <div className="px-4 sm:px-5 py-3.5 sm:py-4 bg-primary text-primary-foreground flex items-center justify-between shadow-md">
                         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -198,7 +198,7 @@ export default function AiAssistantWidget() {
                         <>
                             {/* Messages Body with Date Header */}
                             <div className="flex-1 p-3.5 sm:p-4 overflow-y-auto space-y-4 bg-muted/30 text-sm">
-                                
+
                                 {/* Centered Date Badge */}
                                 <div className="flex justify-center my-1">
                                     <span className="text-[11px] font-semibold text-muted-foreground bg-card border border-border px-3 py-1 rounded-full shadow-2xs">
@@ -209,9 +209,8 @@ export default function AiAssistantWidget() {
                                 {messages.map((msg, index) => (
                                     <div key={msg.id} className="space-y-3">
                                         <div
-                                            className={`flex items-start gap-2.5 ${
-                                                msg.sender === "user" ? "flex-row-reverse" : "flex-row"
-                                            }`}
+                                            className={`flex items-start gap-2.5 ${msg.sender === "user" ? "flex-row-reverse" : "flex-row"
+                                                }`}
                                         >
                                             {/* Bot Avatar Icon */}
                                             {msg.sender === "ai" && (
@@ -223,14 +222,13 @@ export default function AiAssistantWidget() {
                                             <div className={`flex flex-col ${msg.sender === "user" ? "items-end" : "items-start"} max-w-[85%] sm:max-w-[82%]`}>
                                                 {/* Message Bubble */}
                                                 <div
-                                                    className={`px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-2xs ${
-                                                        msg.sender === "user"
-                                                            ? "bg-primary text-primary-foreground rounded-tr-none"
-                                                            : "bg-card text-card-foreground border border-border rounded-tl-none"
-                                                    }`}
+                                                    className={`px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-2xs ${msg.sender === "user"
+                                                        ? "bg-primary text-primary-foreground rounded-tr-none"
+                                                        : "bg-card text-card-foreground border border-border rounded-tl-none"
+                                                        }`}
                                                 >
                                                     <p className="whitespace-pre-wrap">{msg.text}</p>
-                                                    
+
                                                     {/* User Message Footer inside bubble */}
                                                     {msg.sender === "user" && (
                                                         <div className="flex items-center justify-end gap-1 mt-1 text-[10px] text-primary-foreground/80 font-medium">

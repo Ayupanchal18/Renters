@@ -127,20 +127,20 @@ export default function Footer() {
             {/* Main Footer Body */}
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8">
-                    
+
                     {/* Brand & Corporate Section */}
                     <div className="lg:col-span-4 space-y-4">
                         <Link to="/" className="inline-flex items-center gap-2.5">
-                            <img 
-                                src="/Logo2.png" 
-                                alt="Renters Logo" 
+                            <img
+                                src="/Logo2.png"
+                                alt="Renters Logo"
                                 className="h-8 w-8 object-contain"
                             />
                             <span className="text-2xl font-black bg-gradient-to-r from-primary to-primary bg-clip-text text-transparent tracking-tight">
                                 Renters
                             </span>
                         </Link>
-                        
+
                         <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed max-w-sm">
                             India's trusted real estate marketplace. Discover verified residential rentals, PG stays, and property acquisitions with complete RERA transparency.
                         </p>
@@ -149,7 +149,7 @@ export default function Footer() {
                             <p className="font-bold text-foreground">Renters Real Estate Services Pvt. Ltd.</p>
                             <p>CIN: U70100MH2024PTC987654 • Nariman Point, Mumbai</p>
                         </div>
-                        
+
                         {/* Social Links */}
                         <div className="flex items-center gap-2 pt-2">
                             {socialLinks.map((social) => (
@@ -241,18 +241,18 @@ export default function Footer() {
                                 </Button>
                             </form>
                         </div>
-                        
+
                         {/* Support Contact */}
                         <div className="space-y-1.5 pt-2 border-t border-border/40">
-                            <a 
-                                href="mailto:info@renters.com" 
+                            <a
+                                href="mailto:info@renters.com"
                                 className="flex items-center gap-2 text-xs text-muted-foreground hover:text-primary transition-colors"
                             >
                                 <Mail className="h-3.5 w-3.5 text-primary" />
                                 info@renters.com
                             </a>
-                            <a 
-                                href="tel:+919876543210" 
+                            <a
+                                href="tel:+919876543210"
                                 className="flex items-center gap-2 text-xs text-muted-foreground hover:text-primary transition-colors"
                             >
                                 <Phone className="h-3.5 w-3.5 text-primary" />

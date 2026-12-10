@@ -5,13 +5,12 @@
  * Usage: node server/scripts/seedTransactions.js
  */
 
+import "dotenv/config";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 import { Transaction } from "../models/Transaction.js";
 import { User } from "../models/User.js";
 import { Property } from "../models/Property.js";
-
-dotenv.config();
+import { connectDB } from "../src/config/db.js";
 
 const txnTypes = ['subscription', 'listing_fee', 'featured_boost', 'refund'];
 const txnStatuses = ['completed', 'completed', 'completed', 'completed', 'pending', 'failed', 'refunded']; // weighted
@@ -27,8 +26,7 @@ async function seedTransactions() {
     console.log("============================================================\n");
 
     try {
-        const mongoUri = process.env.MONGO_URI;
-        await mongoose.connect(mongoUri);
+        await connectDB();
         console.log("✅ Connected to MongoDB\n");
 
         // Clear existing transactions first to keep clean records

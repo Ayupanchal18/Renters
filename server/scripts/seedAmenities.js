@@ -1,8 +1,7 @@
+import 'dotenv/config';
 import mongoose from 'mongoose';
 import { Amenity } from '../models/Amenity.js';
-
-// Connect to the correct database
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/yourdbname';
+import { connectDB } from '../src/config/db.js';
 
 const amenitiesData = [
     // Basic amenities
@@ -49,15 +48,19 @@ const amenitiesData = [
 async function seedAmenities() {
     try {
         console.log('Connecting to MongoDB...');
-        await mongoose.connect(MONGODB_URI, { dbName: 'yourdbname' });
+        await connectDB();
         console.log('Connected to MongoDB');
 
         // Clear existing amenities
         await Amenity.deleteMany({});
         console.log('Cleared existing amenities');
 
-        // Insert new amenities
-        const result = await Amenity.insertMany(amenitiesData);
+        // Insert new amenities with explicit slugs to satisfy unique slug index
+        const amenitiesWithSlugs = amenitiesData.map((a) => ({
+            ...a,
+            slug: a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''),
+        }));
+        const result = await Amenity.insertMany(amenitiesWithSlugs);
         console.log(`Seeded ${result.length} amenities successfully`);
 
         // List all amenities

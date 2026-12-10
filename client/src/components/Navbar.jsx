@@ -234,9 +234,9 @@ export default function Navbar({ variant = "default" }) {
                                 : "bg-gradient-to-r from-primary to-primary bg-clip-text text-transparent"
                         )}
                     >
-                        <img 
-                            src="/Logo2.png" 
-                            alt="Renters Logo" 
+                        <img
+                            src="/Logo2.png"
+                            alt="Renters Logo"
                             className="h-10 w-10 object-contain"
                         />
                         <span>Renters</span>
@@ -328,7 +328,7 @@ export default function Navbar({ variant = "default" }) {
                                         )} aria-hidden="true" />
                                         {/* Unread notification badge */}
                                         {notificationCount > 0 && (
-                                            <span 
+                                            <span
                                                 className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center text-xs font-bold bg-destructive text-destructive-foreground rounded-full"
                                                 aria-hidden="true"
                                             >
@@ -339,7 +339,7 @@ export default function Navbar({ variant = "default" }) {
 
                                     {/* Notification Dropdown */}
                                     {notificationDropdownOpen && (
-                                        <div 
+                                        <div
                                             className="absolute right-0 mt-2 w-80 bg-popover rounded-xl shadow-lg border border-border py-2 z-50 max-h-96 overflow-hidden"
                                             role="menu"
                                             aria-label="Notifications menu"
@@ -441,7 +441,7 @@ export default function Navbar({ variant = "default" }) {
                                                 : "hover:bg-muted"
                                         )}
                                     >
-                                        <div 
+                                        <div
                                             className={cn(
                                                 "h-8 w-8 rounded-full flex items-center justify-center overflow-hidden ring-2 ring-border/50",
                                                 !userAvatar && (isGradientVariant
@@ -452,9 +452,9 @@ export default function Navbar({ variant = "default" }) {
                                             aria-hidden="true"
                                         >
                                             {userAvatar ? (
-                                                <img 
-                                                    src={userAvatar} 
-                                                    alt="" 
+                                                <img
+                                                    src={userAvatar}
+                                                    alt=""
                                                     className="h-full w-full object-cover"
                                                     style={{ borderRadius: '50%' }}
                                                     referrerPolicy="no-referrer"
@@ -466,7 +466,7 @@ export default function Navbar({ variant = "default" }) {
                                                 />
                                             ) : null}
                                             {/* Fallback: Initials or User icon */}
-                                            <span 
+                                            <span
                                                 className={cn(
                                                     "text-xs font-semibold",
                                                     isGradientVariant ? "text-white" : "text-primary-foreground",
@@ -494,13 +494,13 @@ export default function Navbar({ variant = "default" }) {
 
                                     {/* Profile Dropdown Menu */}
                                     {profileMenuOpen && (
-                                        <div 
+                                        <div
                                             className="absolute right-0 mt-2 w-48 bg-popover rounded-xl shadow-lg border border-border py-2 z-50"
                                             role="menu"
                                             aria-label="User menu options"
                                         >
                                             <Link to="/dashboard">
-                                                <button 
+                                                <button
                                                     className="w-full text-left px-4 py-2 text-popover-foreground hover:bg-muted flex items-center gap-2 transition-colors"
                                                     role="menuitem"
                                                 >
@@ -509,7 +509,7 @@ export default function Navbar({ variant = "default" }) {
                                                 </button>
                                             </Link>
                                             <Link to="/notifications">
-                                                <button 
+                                                <button
                                                     className="w-full text-left px-4 py-2 text-popover-foreground hover:bg-muted flex items-center gap-2 transition-colors"
                                                     role="menuitem"
                                                 >
@@ -518,7 +518,7 @@ export default function Navbar({ variant = "default" }) {
                                                 </button>
                                             </Link>
                                             <Link to="/wishlist">
-                                                <button 
+                                                <button
                                                     className="w-full text-left px-4 py-2 text-popover-foreground hover:bg-muted flex items-center gap-2 transition-colors"
                                                     role="menuitem"
                                                 >
@@ -529,7 +529,7 @@ export default function Navbar({ variant = "default" }) {
                                             {/* Admin Panel Link - Only visible for admin users */}
                                             {isAdmin && (
                                                 <Link to="/admin">
-                                                    <button 
+                                                    <button
                                                         className="w-full text-left px-4 py-2 text-primary hover:bg-primary/10 flex items-center gap-2 transition-colors border-t border-border"
                                                         role="menuitem"
                                                     >
@@ -619,7 +619,7 @@ export default function Navbar({ variant = "default" }) {
 
                 {/* Mobile Menu */}
                 {mobileMenuOpen && (
-                    <div 
+                    <div
                         id="mobile-menu"
                         className={cn(
                             "md:hidden py-3 animate-in slide-in-from-top-2",

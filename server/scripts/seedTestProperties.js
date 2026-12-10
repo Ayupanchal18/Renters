@@ -5,12 +5,11 @@
  * Usage: node server/scripts/seedTestProperties.js
  */
 
+import "dotenv/config";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 import { Property } from "../models/Property.js";
 import { User } from "../models/User.js";
-
-dotenv.config();
+import { connectDB } from "../src/config/db.js";
 
 const cities = ["Delhi", "Mumbai", "Bangalore", "Chennai", "Hyderabad", "Pune", "Kolkata", "Ahmedabad"];
 const categories = ["room", "flat", "house", "pg", "hostel", "commercial"];
@@ -247,9 +246,8 @@ async function seedProperties() {
     console.log("============================================================\n");
 
     try {
-        const mongoUri = process.env.MONGO_URI;
-        await mongoose.connect(mongoUri, { dbName: 'yourdbname' });
-        console.log("✅ Connected to MongoDB (yourdbname)\n");
+        await connectDB();
+        console.log("✅ Connected to MongoDB\n");
 
         // Find an existing user to be the owner
         let testUser = await User.findOne({ role: "user" });
